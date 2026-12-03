@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة حياتك يا كابتن شريف</title>
+<style>
+  :root {
+    --ink: #251f21;
+    --ink2: #585254;
+    --line: #eae9ea;
+    --teal: #73a89a;
+    --orange: #e8641c;
+    --page: #ffffff;
+    --sand: #f4efec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--sand);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  .card {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--page);
+    min-height: 100vh;
+    padding: 28px 20px 48px;
+  }
+  h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .intro { color: var(--ink2); margin-bottom: 24px; }
+  h2 {
+    font-size: 20px; font-weight: 700;
+    margin: 32px 0 4px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  section:first-of-type h2 { border-top: 0; padding-top: 0; }
+  .hint { color: var(--ink2); font-size: 14px; margin-bottom: 14px; }
+  .goal { padding: 14px 0; border-top: 1px solid var(--line); }
+  .goal:first-of-type { border-top: 0; }
+  .goal-name { font-weight: 700; font-size: 17px; }
+  .goal-markers { color: var(--ink2); font-size: 14px; margin-top: 2px; }
+  .goal-today { color: var(--teal); font-weight: 700; font-size: 14px; margin: 6px 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .chip.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
+  .dayrow { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .dayrow:first-of-type { border-top: 0; }
+  .day { font-weight: 700; min-width: 64px; }
+  .plan { color: var(--ink2); font-size: 15px; }
+  input[type=text], input[type=number] {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+    margin: 6px 0;
+    background: #fff;
+    color: var(--ink);
+    min-height: 44px;
+  }
+  input:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: var(--teal); }
+  label.f { display: block; font-size: 14px; color: var(--ink2); margin-top: 10px; }
+  .btn {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 10px;
+    min-height: 44px;
+  }
+  .btn:active { opacity: .85; }
+  .totals { display: flex; gap: 10px; margin: 14px 0; }
+  .total { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-align: center; }
+  .total .t { font-size: 13px; color: var(--ink2); }
+  .total .v { font-weight: 700; font-size: 18px; margin-top: 2px; }
+  .total.in .v { color: var(--teal); }
+  .entry { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .entry .m { flex: 1; min-width: 0; }
+  .entry .n { font-weight: 700; overflow-wrap: anywhere; }
+  .entry .d { font-size: 13px; color: var(--ink2); overflow-wrap: anywhere; }
+  .entry .a { font-weight: 700; white-space: nowrap; }
+  .entry .a.in { color: var(--teal); }
+  .del {
+    border: 0; background: none; color: var(--ink2);
+    font-size: 14px; font-family: inherit; cursor: pointer;
+    padding: 8px 10px; min-height: 44px; text-decoration: underline;
+  }
+  .note {
+    background: var(--sand);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 15px;
+    margin: 12px 0;
+  }
+  .note b { display: block; margin-bottom: 2px; }
+  .err { color: #c0392b; font-size: 14px; margin-top: 6px; display: none; }
+  .empty { color: var(--ink2); font-size: 14px; padding: 8px 0; }
+  footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>لوحة حياتك يا كابتن شريف</h1>
+  <p class="intro">أهدافك وأسبوعك وفلوسك ومذاكرتك في مكان واحد. افتحها دقيقتين كل يوم، الصبح قبل ما تبدأ وبالليل قبل ما تنام.</p>
+
+  <section id="goals">
+    <h2>أهدافي</h2>
+    <p class="hint">دي التلات حاجات اللي قولت إنك مش هتأجلهم التلات شهور الجاية. كل حاجة تانية بتستنى لما دول يخلصوا.</p>
+    <div id="goalsList"></div>
+  </section>
+
+  <section id="week">
+    <h2>أسبوعي</h2>
+    <p class="hint">دي أسبوعك الثابت. صاحي ٦ لـ ٧ الصبح تذاكر، ونايم ١١ بالليل.</p>
+    <div id="weekList"></div>
+    <div style="margin-top:16px">
+      <p class="hint">أهم ٣ حاجات في الأسبوع ده:</p>
+      <label class="f" for="prio0">الحاجة الأولى</label>
+      <input type="text" id="prio0" data-prio="0">
+      <label class="f" for="prio1">الحاجة التانية</label>
+      <input type="text" id="prio1" data-prio="1">
+      <label class="f" for="prio2">الحاجة التالته</label>
+      <input type="text" id="prio2" data-prio="2">
+    </div>
+  </section>
+
+  <section id="money">
+    <h2>فلوسي</h2>
+    <p class="hint">اكتب أي فلوس بتدخلك أو بتخرج منك، وهو هيحسبلك الباقي على طول.</p>
+    <div class="totals">
+      <div class="total in"><div class="t">داخل</div><div class="v" id="totalIn">0 جنيه</div></div>
+      <div class="total"><div class="t">خارج</div><div class="v" id="totalOut">0 جنيه</div></div>
+      <div class="total"><div class="t">الباقي معاك</div><div class="v" id="totalLeft">0 جنيه</div></div>
+    </div>
+    <label class="f" for="mDesc">الوصف (مثلاً: اشتراك لاعب جديد)</label>
+    <input type="text" id="mDesc">
+    <label class="f" for="mAmount">المبلغ بالجنيه</label>
+    <input type="number" id="mAmount" inputmode="numeric" min="0">
+    <label class="f">الفلوس دي</label>
+    <div class="chips" id="mDirChips">
+      <button type="button" class="chip on" data-dir="in">داخلة ليك</button>
+      <button type="button" class="chip" data-dir="out">خارجة منك</button>
+    </div>
+    <button type="button" class="btn" id="mAdd">ضيفها</button>
+    <p class="err" id="mErr">اكتب الوصف والمبلغ صح الأول.</p>
+    <div id="moneyList" style="margin-top:14px"></div>
+  </section>
+
+  <section id="study">
+    <h2>مذاكرتي</h2>
+    <div class="note"><b>خطة بسيطة</b>ساعتين مذاكرة أول ما تصحى، قبل الموبايل وقبل أي حاجة. مادة واحدة بس تركز عليها كل يوم، واليوم اللي فيه أكاديمية يبقى مراجعة خفيفة.</div>
+    <label class="f" for="sName">المادة (مثلاً: فيزياء)</label>
+    <input type="text" id="sName">
+    <label class="f" for="sExam">معاد الامتحان لو تعرفه</label>
+    <input type="text" id="sExam">
+    <button type="button" class="btn" id="sAdd">ضيف المادة</button>
+    <p class="err" id="sErr">اكتب اسم المادة الأول.</p>
+    <div id="studyList" style="margin-top:14px"></div>
+  </section>
+
+  <footer>اللي بتكتبه هنا بيتسجل على الجهاز اللي بتكتب منه بس. اللينك محفوظ في الشات، افتحه من الموبايل أو اللابتوب في أي وقت.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var GOALS = [
+    {
+      id: "academy",
+      name: "١. الأكاديمية والفريق",
+      markers: "توصل ٧٥ مشترك في الشهر (دلوقتي حوالي ٤٥) · خطة تدريب الفريق معمولة وشغالة",
+      today: "النهارده: شوف هتجيب لاعب جديد منين الأسبوع ده، وطبّق خطة التدريب في كل حصة."
+    },
+    {
+      id: "study",
+      name: "٢. مذاكرة الثانوية العامة",
+      markers: "ساعتين مذاكرة كل يوم الصبح · كل المواد خلصانة قبل الامتحانات",
+      today: "النهارده: ساعتين الصبح قبل الموبايل وقبل أي حاجة."
+    },
+    {
+      id: "training",
+      name: "٣. تدريبك الشخصي",
+      markers: "تتمرن ٤ مرات في الأسبوع ثابت",
+      today: "النهارده: حصة تدريبك الشخصي متتأجلش مهما حصل."
+    }
+  ];
+
+  var STAGES = [
+    { v: "start", t: "لسه بادئ" },
+    { v: "half", t: "نص الطريق" },
+    { v: "close", t: "قربت أخلص" },
+    { v: "done", t: "خلصت" }
+  ];
+
+  var WEEK = [
+    { day: "السبت", plan: "مذاكرة الصبح + تدريبك الشخصي" },
+    { day: "الحد", plan: "مذاكرة الصبح + تدريبك الشخصي" },
+    { day: "الاتنين", plan: "الأكاديمية من ٤:٣٠ لـ ١٠:٣٠ بالليل · ٤ حصص" },
+    { day: "التلات", plan: "مذاكرة الصبح + تدريبك الشخصي" },
+    { day: "الأربع", plan: "فريق البنات ٧ بالليل" },
+    { day: "الخميس", plan: "الأكاديمية من ٧ لـ ١١ بالليل · ٣ حصص" },
+    { day: "الجمعه", plan: "راحة ومذاكرة خفيفة" }
+  ];
+
+  function load(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function pounds(n) { return String(Math.round(n)) + " جنيه"; }
+
+  // ---------- Goals ----------
+  var goalStages = load("shiref-goals.v1", {});
+  var goalsList = document.getElementById("goalsList");
+  GOALS.forEach(function (g) {
+    var box = el("div", "goal");
+    box.appendChild(el("div", "goal-name", g.name));
+    box.appendChild(el("div", "goal-markers", g.markers));
+    box.appendChild(el("div", "goal-today", g.today));
+    var chips = el("div", "chips");
+    STAGES.forEach(function (s) {
+      var b = el("button", "chip", s.t);
+      b.type = "button";
+      if ((goalStages[g.id] || "start") === s.v) b.classList.add("on");
+      b.addEventListener("click", function () {
+        goalStages[g.id] = s.v;
+        save("shiref-goals.v1", goalStages);
+        Array.prototype.forEach.call(chips.children, function (c) { c.classList.remove("on"); });
+        b.classList.add("on");
+      });
+      chips.appendChild(b);
+    });
+    box.appendChild(chips);
+    goalsList.appendChild(box);
+  });
+
+  // ---------- Week ----------
+  var weekList = document.getElementById("weekList");
+  WEEK.forEach(function (d) {
+    var row = el("div", "dayrow");
+    row.appendChild(el("div", "day", d.day));
+    row.appendChild(el("div", "plan", d.plan));
+    weekList.appendChild(row);
+  });
+  var prios = load("shiref-week.v1", ["", "", ""]);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-prio]"), function (inp) {
+    var i = Number(inp.getAttribute("data-prio"));
+    inp.value = prios[i] || "";
+    inp.addEventListener("input", function () {
+      prios[i] = inp.value;
+      save("shiref-week.v1", prios);
+    });
+  });
+
+  // ---------- Money ----------
+  var entries = load("shiref-money.v1", []);
+  var mDir = "in";
+  var mDesc = document.getElementById("mDesc");
+  var mAmount = document.getElementById("mAmount");
+  var mErr = document.getElementById("mErr");
+  var dirChips = document.getElementById("mDirChips");
+  Array.prototype.forEach.call(dirChips.querySelectorAll(".chip"), function (b) {
+    b.addEventListener("click", function () {
+      mDir = b.getAttribute("data-dir");
+      Array.prototype.forEach.call(dirChips.children, function (c) { c.classList.remove("on"); });
+      b.classList.add("on");
+    });
+  });
+  function renderMoney() {
+    var totalIn = 0, totalOut = 0;
+    entries.forEach(function (e) { if (e.dir === "in") totalIn += e.amount; else totalOut += e.amount; });
+    document.getElementById("totalIn").textContent = pounds(totalIn);
+    document.getElementById("totalOut").textContent = pounds(totalOut);
+    document.getElementById("totalLeft").textContent = pounds(totalIn - totalOut);
+    var list = document.getElementById("moneyList");
+    list.innerHTML = "";
+    if (!entries.length) {
+      list.appendChild(el("p", "empty", "لسه مفيش حاجة متسجلة. ضيف أول عملية فوق."));
+      return;
+    }
+    entries.forEach(function (e) {
+      var row = el("div", "entry");
+      var m = el("div", "m");
+      m.appendChild(el("div", "n", e.label));
+      row.appendChild(m);
+      row.appendChild(el("div", "a" + (e.dir === "in" ? " in" : ""), (e.dir === "in" ? "+ " : "− ") + pounds(e.amount)));
+      var del = el("button", "del", "مسح");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        entries = entries.filter(function (x) { return x.id !== e.id; });
+        save("shiref-money.v1", entries);
+        renderMoney();
+      });
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+  document.getElementById("mAdd").addEventListener("click", function () {
+    var amount = Number(String(mAmount.value).replace(/[^0-9.]/g, ""));
+    if (!mDesc.value.trim() || !amount || amount <= 0) { mErr.style.display = "block"; return; }
+    mErr.style.display = "none";
+    entries.push({ id: "x" + Date.now().toString(36), label: mDesc.value.trim(), amount: amount, dir: mDir });
+    save("shiref-money.v1", entries);
+    mDesc.value = "";
+    mAmount.value = "";
+    renderMoney();
+  });
+  renderMoney();
+
+  // ---------- Study ----------
+  var subjects = load("shiref-study.v1", []);
+  var sName = document.getElementById("sName");
+  var sExam = document.getElementById("sExam");
+  var sErr = document.getElementById("sErr");
+  function renderStudy() {
+    var list = document.getElementById("studyList");
+    list.innerHTML = "";
+    if (!subjects.length) {
+      list.appendChild(el("p", "empty", "ضيف موادك هنا، واكتب معاد امتحان كل مادة لما تعرفه."));
+      return;
+    }
+    subjects.forEach(function (s) {
+      var row = el("div", "entry");
+      var m = el("div", "m");
+      m.appendChild(el("div", "n", s.name));
+      if (s.exam) m.appendChild(el("div", "d", s.exam));
+      row.appendChild(m);
+      var del = el("button", "del", "مسح");
+      del.type = "button";
+      del.addEventListener("click", function () {
+        subjects = subjects.filter(function (x) { return x.id !== s.id; });
+        save("shiref-study.v1", subjects);
+        renderStudy();
+      });
+      row.appendChild(del);
+      list.appendChild(row);
+    });
+  }
+  document.getElementById("sAdd").addEventListener("click", function () {
+    if (!sName.value.trim()) { sErr.style.display = "block"; return; }
+    sErr.style.display = "none";
+    subjects.push({ id: "x" + Date.now().toString(36), name: sName.value.trim(), exam: sExam.value.trim() });
+    save("shiref-study.v1", subjects);
+    sName.value = "";
+    sExam.value = "";
+    renderStudy();
+  });
+  renderStudy();
+})();
+</script>
+</body>
+</html>
