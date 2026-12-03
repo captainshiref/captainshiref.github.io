@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة حياتك يا كابتن شريف</title>
+<title>لوحة حياتي</title>
 <style>
   :root {
     --ink: #251f21;
@@ -42,10 +42,8 @@
   .hint { color: var(--ink2); font-size: 14px; margin-bottom: 14px; }
   .goal { padding: 14px 0; border-top: 1px solid var(--line); }
   .goal:first-of-type { border-top: 0; }
-  .goal-name { font-weight: 700; font-size: 17px; }
-  .goal-markers { color: var(--ink2); font-size: 14px; margin-top: 2px; }
-  .goal-today { color: var(--teal); font-weight: 700; font-size: 14px; margin: 6px 0 10px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .goal-label { font-size: 13px; color: var(--ink2); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .chip {
     border: 1px solid var(--line);
     background: #fff;
@@ -58,10 +56,10 @@
     min-height: 44px;
   }
   .chip.on { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 700; }
-  .dayrow { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .dayrow { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
   .dayrow:first-of-type { border-top: 0; }
   .day { font-weight: 700; min-width: 64px; }
-  .plan { color: var(--ink2); font-size: 15px; }
+  .dayrow input { margin: 0; }
   input[type=text], input[type=number] {
     width: 100%;
     border: 1px solid var(--line);
@@ -89,7 +87,9 @@
     cursor: pointer;
     margin-top: 10px;
     min-height: 44px;
+    text-align: center;
   }
+  .btn.alt { background: #fff; color: var(--ink); border: 1px solid var(--line); margin-inline-start: 8px; }
   .btn:active { opacity: .85; }
   .totals { display: flex; gap: 10px; margin: 14px 0; }
   .total { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-align: center; }
@@ -107,33 +107,26 @@
     font-size: 14px; font-family: inherit; cursor: pointer;
     padding: 8px 10px; min-height: 44px; text-decoration: underline;
   }
-  .note {
-    background: var(--sand);
-    border-radius: 8px;
-    padding: 14px 16px;
-    font-size: 15px;
-    margin: 12px 0;
-  }
-  .note b { display: block; margin-bottom: 2px; }
   .err { color: #c0392b; font-size: 14px; margin-top: 6px; display: none; }
   .empty { color: var(--ink2); font-size: 14px; padding: 8px 0; }
+  .hidden { display: none; }
   footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 13px; }
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>لوحة حياتك يا كابتن شريف</h1>
-  <p class="intro">أهدافك وأسبوعك وفلوسك ومذاكرتك في مكان واحد. افتحها دقيقتين كل يوم، الصبح قبل ما تبدأ وبالليل قبل ما تنام.</p>
+  <h1>لوحة حياتي</h1>
+  <p class="intro">أهدافك وأسبوعك وفلوسك ومذاكرتك في مكان واحد. افتحها دقيقتين كل يوم.</p>
 
   <section id="goals">
     <h2>أهدافي</h2>
-    <p class="hint">دي التلات حاجات اللي قولت إنك مش هتأجلهم التلات شهور الجاية. كل حاجة تانية بتستنى لما دول يخلصوا.</p>
+    <p class="hint">اكتب التلات حاجات اللي مش هتأجلهم الفترة الجاية. كل حاجة تانية بتستنى لما دول يخلصوا.</p>
     <div id="goalsList"></div>
   </section>
 
   <section id="week">
     <h2>أسبوعي</h2>
-    <p class="hint">دي أسبوعك الثابت. صاحي ٦ لـ ٧ الصبح تذاكر، ونايم ١١ بالليل.</p>
+    <p class="hint">اكتب اللي بتعمله كل يوم في الأسبوع.</p>
     <div id="weekList"></div>
     <div style="margin-top:16px">
       <p class="hint">أهم ٣ حاجات في الأسبوع ده:</p>
@@ -154,8 +147,8 @@
       <div class="total"><div class="t">خارج</div><div class="v" id="totalOut">0 جنيه</div></div>
       <div class="total"><div class="t">الباقي معاك</div><div class="v" id="totalLeft">0 جنيه</div></div>
     </div>
-    <label class="f" for="mDesc">الوصف (مثلاً: اشتراك لاعب جديد)</label>
-    <input type="text" id="mDesc">
+    <label class="f" for="mDesc">الوصف</label>
+    <input type="text" id="mDesc" placeholder="مثلاً: اشتراك لاعب جديد">
     <label class="f" for="mAmount">المبلغ بالجنيه</label>
     <input type="number" id="mAmount" inputmode="numeric" min="0">
     <label class="f">الفلوس دي</label>
@@ -170,9 +163,11 @@
 
   <section id="study">
     <h2>مذاكرتي</h2>
-    <div class="note"><b>خطة بسيطة</b>ساعتين مذاكرة أول ما تصحى، قبل الموبايل وقبل أي حاجة. مادة واحدة بس تركز عليها كل يوم، واليوم اللي فيه أكاديمية يبقى مراجعة خفيفة.</div>
-    <label class="f" for="sName">المادة (مثلاً: فيزياء)</label>
-    <input type="text" id="sName">
+    <p class="hint">اكتب خطة مذاكرتك، وضيف موادك ومعاد امتحان كل مادة.</p>
+    <label class="f" for="sNote">خطة المذاكرة</label>
+    <input type="text" id="sNote" placeholder="مثلاً: مادة كل يوم">
+    <label class="f" for="sName">المادة</label>
+    <input type="text" id="sName" placeholder="مثلاً: فيزياء">
     <label class="f" for="sExam">معاد الامتحان لو تعرفه</label>
     <input type="text" id="sExam">
     <button type="button" class="btn" id="sAdd">ضيف المادة</button>
@@ -180,7 +175,16 @@
     <div id="studyList" style="margin-top:14px"></div>
   </section>
 
-  <footer>اللي بتكتبه هنا بيتسجل على الجهاز اللي بتكتب منه بس. اللينك محفوظ في الشات، افتحه من الموبايل أو اللابتوب في أي وقت.</footer>
+  <section id="backup">
+    <h2>نسخة من لوحتي</h2>
+    <p class="hint">احفظ نسخة على جهازك عشان يبقى معاك كل اللي كتبته. لو غيّرت الموبايل أو اللابتوب، افتح اللوحة واسترجع النسخة، وكل حاجة هترجع زي ما هي.</p>
+    <button type="button" class="btn" id="expBtn">احفظ نسخة</button>
+    <label class="btn alt" for="impFile">استرجع من نسخة</label>
+    <input type="file" id="impFile" accept=".html,.json,text/html,application/json" class="hidden">
+    <p class="empty" id="bStatus"></p>
+  </section>
+
+  <footer>كل اللي بتكتبه هنا بيتسجل على الجهاز اللي بتكتب منه بس، ومحدش بيشوفه غيرك. احفظ نسخة عشان يبقى معاك كل حاجة على أي جهاز.</footer>
 </div>
 
 <script>
@@ -188,24 +192,9 @@
   "use strict";
 
   var GOALS = [
-    {
-      id: "academy",
-      name: "١. الأكاديمية والفريق",
-      markers: "توصل ٧٥ مشترك في الشهر (دلوقتي حوالي ٤٥) · خطة تدريب الفريق معمولة وشغالة",
-      today: "النهارده: شوف هتجيب لاعب جديد منين الأسبوع ده، وطبّق خطة التدريب في كل حصة."
-    },
-    {
-      id: "study",
-      name: "٢. مذاكرة الثانوية العامة",
-      markers: "ساعتين مذاكرة كل يوم الصبح · كل المواد خلصانة قبل الامتحانات",
-      today: "النهارده: ساعتين الصبح قبل الموبايل وقبل أي حاجة."
-    },
-    {
-      id: "training",
-      name: "٣. تدريبك الشخصي",
-      markers: "تتمرن ٤ مرات في الأسبوع ثابت",
-      today: "النهارده: حصة تدريبك الشخصي متتأجلش مهما حصل."
-    }
+    { id: "g1", label: "الهدف الأول" },
+    { id: "g2", label: "الهدف التاني" },
+    { id: "g3", label: "الهدف التالت" }
   ];
 
   var STAGES = [
@@ -215,21 +204,14 @@
     { v: "done", t: "خلصت" }
   ];
 
-  var WEEK = [
-    { day: "السبت", plan: "مذاكرة الصبح + تدريبك الشخصي" },
-    { day: "الحد", plan: "مذاكرة الصبح + تدريبك الشخصي" },
-    { day: "الاتنين", plan: "الأكاديمية من ٤:٣٠ لـ ١٠:٣٠ بالليل · ٤ حصص" },
-    { day: "التلات", plan: "مذاكرة الصبح + تدريبك الشخصي" },
-    { day: "الأربع", plan: "فريق البنات ٧ بالليل" },
-    { day: "الخميس", plan: "الأكاديمية من ٧ لـ ١١ بالليل · ٣ حصص" },
-    { day: "الجمعه", plan: "راحة ومذاكرة خفيفة" }
-  ];
+  var DAYS = ["السبت", "الحد", "الاتنين", "التلات", "الأربع", "الخميس", "الجمعه"];
 
   function load(key, fallback) {
     try {
       var raw = localStorage.getItem(key);
       if (!raw) return fallback;
-      return JSON.parse(raw);
+      var v = JSON.parse(raw);
+      return v === null || v === undefined ? fallback : v;
     } catch (e) { return fallback; }
   }
   function save(key, value) {
@@ -242,15 +224,51 @@
     return n;
   }
   function pounds(n) { return String(Math.round(n)) + " جنيه"; }
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
 
   // ---------- Goals ----------
   var goalStages = load("shiref-goals.v1", {});
+  var goalIds = GOALS.map(function (g) { return g.id; });
+  var oldKeys = Object.keys(goalStages || {});
+  if (oldKeys.length && !goalStages[goalIds[0]]) {
+    var moved = {};
+    oldKeys.slice(0, goalIds.length).forEach(function (k, i) { moved[goalIds[i]] = goalStages[k]; });
+    goalStages = moved;
+    save("shiref-goals.v1", goalStages);
+  }
+  var goalText = load("shiref-goaltext.v1", {});
   var goalsList = document.getElementById("goalsList");
+
   GOALS.forEach(function (g) {
     var box = el("div", "goal");
-    box.appendChild(el("div", "goal-name", g.name));
-    box.appendChild(el("div", "goal-markers", g.markers));
-    box.appendChild(el("div", "goal-today", g.today));
+    box.appendChild(el("div", "goal-label", g.label));
+
+    var saved = goalText[g.id] || {};
+    var nameIn = document.createElement("input");
+    nameIn.type = "text";
+    nameIn.placeholder = "اكتب هدفك هنا";
+    nameIn.value = saved.name || "";
+    nameIn.addEventListener("input", function () {
+      goalText[g.id] = goalText[g.id] || { name: "", markers: "" };
+      goalText[g.id].name = nameIn.value;
+      save("shiref-goaltext.v1", goalText);
+    });
+    box.appendChild(nameIn);
+
+    var markIn = document.createElement("input");
+    markIn.type = "text";
+    markIn.placeholder = "إزاي تعرف إنك قربت توصله؟";
+    markIn.value = saved.markers || "";
+    markIn.addEventListener("input", function () {
+      goalText[g.id] = goalText[g.id] || { name: "", markers: "" };
+      goalText[g.id].markers = markIn.value;
+      save("shiref-goaltext.v1", goalText);
+    });
+    box.appendChild(markIn);
+
     var chips = el("div", "chips");
     STAGES.forEach(function (s) {
       var b = el("button", "chip", s.t);
@@ -270,12 +288,22 @@
 
   // ---------- Week ----------
   var weekList = document.getElementById("weekList");
-  WEEK.forEach(function (d) {
+  var weekPlan = load("shiref-weekplan.v1", []);
+  DAYS.forEach(function (day, i) {
     var row = el("div", "dayrow");
-    row.appendChild(el("div", "day", d.day));
-    row.appendChild(el("div", "plan", d.plan));
+    row.appendChild(el("div", "day", day));
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "اكتب هنا";
+    inp.value = weekPlan[i] || "";
+    inp.addEventListener("input", function () {
+      weekPlan[i] = inp.value;
+      save("shiref-weekplan.v1", weekPlan);
+    });
+    row.appendChild(inp);
     weekList.appendChild(row);
   });
+
   var prios = load("shiref-week.v1", ["", "", ""]);
   Array.prototype.forEach.call(document.querySelectorAll("[data-prio]"), function (inp) {
     var i = Number(inp.getAttribute("data-prio"));
@@ -343,9 +371,12 @@
 
   // ---------- Study ----------
   var subjects = load("shiref-study.v1", []);
+  var sNote = document.getElementById("sNote");
   var sName = document.getElementById("sName");
   var sExam = document.getElementById("sExam");
   var sErr = document.getElementById("sErr");
+  sNote.value = load("shiref-studynote.v1", "");
+  sNote.addEventListener("input", function () { save("shiref-studynote.v1", sNote.value); });
   function renderStudy() {
     var list = document.getElementById("studyList");
     list.innerHTML = "";
@@ -380,6 +411,135 @@
     renderStudy();
   });
   renderStudy();
+
+  // ---------- Private copy ----------
+  function stageText(v) {
+    for (var i = 0; i < STAGES.length; i++) { if (STAGES[i].v === v) return STAGES[i].t; }
+    return STAGES[0].t;
+  }
+
+  function collect() {
+    return {
+      v: 1,
+      savedAt: new Date().toISOString(),
+      goals: load("shiref-goals.v1", {}),
+      goalText: load("shiref-goaltext.v1", {}),
+      weekPlan: load("shiref-weekplan.v1", []),
+      priorities: load("shiref-week.v1", []),
+      money: load("shiref-money.v1", []),
+      studyNote: load("shiref-studynote.v1", ""),
+      subjects: load("shiref-study.v1", [])
+    };
+  }
+
+  function backupPage(d) {
+    var p = [];
+    p.push("<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>نسخة من لوحتي</title>");
+    p.push("<style>body{font-family:\"Segoe UI\",Tahoma,Arial,sans-serif;line-height:1.8;color:#251f21;background:#f4efec;margin:0;padding:24px 18px}h1{font-size:24px;margin-bottom:4px}h2{font-size:19px;margin:26px 0 6px;border-top:1px solid #eae9ea;padding-top:16px}h2:first-of-type{border-top:0;padding-top:0}.k{color:#585254;font-size:14px}.box{max-width:640px;margin:0 auto;background:#fff;padding:24px 18px 40px;border-radius:8px}.row{padding:8px 0;border-top:1px solid #eae9ea}.row:first-of-type{border-top:0}.t{font-weight:700}.s{color:#585254;font-size:14px}.tot{font-weight:700}</style></head><body><div class=\"box\">");
+    p.push("<h1>نسخة من لوحتي</h1><p class=\"k\">اتحفظت في " + esc(new Date().toLocaleString("ar-EG")) + "</p>");
+
+    p.push("<h2>أهدافي</h2>");
+    var anyGoal = false;
+    GOALS.forEach(function (g) {
+      var tx = (d.goalText || {})[g.id] || {};
+      var nm = String(tx.name || "").trim();
+      var mk = String(tx.markers || "").trim();
+      if (!nm && !mk) return;
+      anyGoal = true;
+      p.push("<div class=\"row\"><div class=\"t\">" + esc(nm || g.label) + "</div>" +
+        (mk ? "<div class=\"s\">" + esc(mk) + "</div>" : "") +
+        "<div class=\"s\">الحالة: " + esc(stageText((d.goals || {})[g.id])) + "</div></div>");
+    });
+    if (!anyGoal) p.push("<p class=\"s\">مفيش أهداف متسجلة.</p>");
+
+    p.push("<h2>أسبوعي</h2>");
+    var anyWeek = false;
+    DAYS.forEach(function (day, i) {
+      var v = String(((d.weekPlan || [])[i]) || "").trim();
+      if (!v) return;
+      anyWeek = true;
+      p.push("<div class=\"row\"><span class=\"t\">" + esc(day) + ":</span> " + esc(v) + "</div>");
+    });
+    (d.priorities || []).forEach(function (v, i) {
+      if (!String(v || "").trim()) return;
+      anyWeek = true;
+      p.push("<div class=\"row\"><span class=\"t\">أهم حاجة رقم " + (i + 1) + ":</span> " + esc(v) + "</div>");
+    });
+    if (!anyWeek) p.push("<p class=\"s\">مفيش حاجة متسجلة في الأسبوع.</p>");
+
+    p.push("<h2>فلوسي</h2>");
+    var money = d.money || [], tin = 0, tout = 0;
+    money.forEach(function (e) { if (e.dir === "in") tin += e.amount; else tout += e.amount; });
+    if (money.length) {
+      money.forEach(function (e) {
+        p.push("<div class=\"row\">" + esc(e.label) + " — <span class=\"tot\">" + (e.dir === "in" ? "+ " : "− ") + pounds(e.amount) + "</span></div>");
+      });
+      p.push("<div class=\"row\">داخل: <span class=\"tot\">" + pounds(tin) + "</span> · خارج: <span class=\"tot\">" + pounds(tout) + "</span> · الباقي: <span class=\"tot\">" + pounds(tin - tout) + "</span></div>");
+    } else {
+      p.push("<p class=\"s\">مفيش فلوس متسجلة.</p>");
+    }
+
+    p.push("<h2>مذاكرتي</h2>");
+    var note = String(d.studyNote || "").trim();
+    if (note) p.push("<div class=\"row\">" + esc(note) + "</div>");
+    var subs = d.subjects || [];
+    if (subs.length) {
+      subs.forEach(function (s) {
+        p.push("<div class=\"row\"><span class=\"t\">" + esc(s.name) + "</span>" + (s.exam ? " — " + esc(s.exam) : "") + "</div>");
+      });
+    } else {
+      p.push("<p class=\"s\">مفيش مواد متسجلة.</p>");
+    }
+
+    p.push("<p class=\"k\" style=\"margin-top:28px\">الملف ده نسخة من لوحتك. عشان ترجع البيانات على اللوحة، افتح اللوحة، اضغط «استرجع من نسخة» واختار الملف ده.</p>");
+    var json = JSON.stringify(d).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+    p.push("<script type=\"application/json\" id=\"board-backup\">" + json + "<\/script>");
+    p.push("</div></body></html>");
+    return p.join("");
+  }
+
+  var bStatus = document.getElementById("bStatus");
+  function status(msg) { bStatus.textContent = msg; }
+
+  document.getElementById("expBtn").addEventListener("click", function () {
+    var html = backupPage(collect());
+    var now = new Date();
+    var stamp = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "نسخة-لوحتي-" + stamp + ".html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+    status("النسخة اتحفظت في التنزيلات. خليها في مكان أمين.");
+  });
+
+  document.getElementById("impFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || "");
+      var data = null;
+      var m = text.match(/id="board-backup"[^>]*>([\s\S]*?)<\/script>/);
+      try { data = m ? JSON.parse(m[1]) : JSON.parse(text); } catch (e) { data = null; }
+      if (!data) { status("الملف ده مش نسخة من اللوحة."); return; }
+      if (!window.confirm("هيتم استرجاع النسخة دي مكان اللي على الجهاز. تمام؟")) return;
+      save("shiref-goals.v1", data.goals || {});
+      save("shiref-goaltext.v1", data.goalText || {});
+      save("shiref-weekplan.v1", data.weekPlan || []);
+      save("shiref-week.v1", data.priorities || []);
+      save("shiref-money.v1", data.money || []);
+      save("shiref-studynote.v1", data.studyNote || "");
+      save("shiref-study.v1", data.subjects || []);
+      status("رجعت. اللوحة هتفتح من جديد.");
+      setTimeout(function () { window.location.reload(); }, 700);
+    };
+    reader.readAsText(f);
+  });
 })();
 </script>
 </body>
