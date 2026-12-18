@@ -40,6 +40,10 @@ body{background:#0b0b0b}
 .cap-quote{border-right:3px solid var(--orange)}
 .cap-quote p{font-size:.98rem}
 .cap-who{margin-top:10px;color:var(--gold);font-weight:700;font-size:.9rem}
+.cap-call2{display:inline-block;margin:2px auto 0;color:var(--gold);text-decoration:none;font-weight:600;font-size:.95rem;border-bottom:1px solid rgba(232,181,58,.35);padding-bottom:2px}
+.cap-video{margin:0 auto;max-width:320px;background:var(--card);border:1px solid #2c2219;border-radius:16px;overflow:hidden}
+.cap-video video{width:100%;height:auto;display:block;background:#000;aspect-ratio:9/16}
+.cap-video figcaption{padding:8px 10px;font-size:.8rem;color:var(--mute);text-align:center}
 .cap-ach{list-style:none}.cap-ach li{padding:6px 0}.cap-ach li:before{content:"◆ ";color:var(--gold);}
 .cap-soc a.cap-wide{grid-column:1 / -1}
 .cap-gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -52,13 +56,13 @@ body{background:#0b0b0b}
 <body>
 <div class="cap-root" dir="rtl" lang="ar">
     <header class="cap-hero">
-        <img class="cap-photo" src="captain.jpg" alt="كابتن شريف تامر">
+        <img class="cap-photo" src="captain.jpg" alt="كابتن شريف تامر" width="150" height="150">
         <h1>كابتن <span>شريف تامر</span></h1>
         <div class="cap-team"><img src="logo-small.jpg" alt="شعار Team SA" width="44" height="44"><span>Team SA</span></div>
-        <p class="cap-tag">مدرب كيك بوكسينج · عين شمس</p>
-        <p class="cap-mute" style="margin:10px 0 18px">وصيف · المركز الثاني – بطولة العالم للشوت بوكسينج</p>
         <a class="cap-btn cap-wa" href="https://wa.me/201118939325" target="_blank" rel="noopener noreferrer">كلمني على واتساب</a>
-        <a class="cap-btn cap-call" href="tel:01118939325">اتصل: <bdi dir="ltr">011 18939325</bdi></a>
+        <a class="cap-call2" href="tel:01118939325">اتصل: <bdi dir="ltr">011 18939325</bdi></a>
+        <p class="cap-tag" style="margin-top:16px">مدرب كيك بوكسينج · عين شمس</p>
+        <p class="cap-mute" style="margin:4px 0 0">وصيف · المركز الثاني – بطولة العالم للشوت بوكسينج</p>
     </header>
     <section>
         <h2>عني</h2>
@@ -91,7 +95,7 @@ body{background:#0b0b0b}
     <section>
         <h2>أكاديمية صبايا – Team SA</h2>
         <div class="cap-card" style="display:flex;gap:14px;align-items:center">
-            <img src="logo.jpg" alt="شعار الأكاديمية" style="width:80px;height:80px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:2px solid #e8b53a">
+            <img src="logo-mid.jpg" alt="شعار الأكاديمية" width="80" height="84" loading="lazy" style="width:80px;height:80px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;border:2px solid #e8b53a">
             <div><p>العنوان: أكاديمية صبايا، شارع نور الاسلام متفرع من شارع الزهراء<br><bdi dir="ltr">El-Zahraa, Ain Shams Sharkeya, Cairo Governorate 11772</bdi></p></div>
         </div>
         <a class="cap-btn cap-call" href="https://www.facebook.com/share/1EfjGzdwHo/" target="_blank" rel="noopener noreferrer">صفحة الأكاديمية</a>
@@ -99,19 +103,26 @@ body{background:#0b0b0b}
     <section>
         <h2>صور وفيديوهات</h2>
         <div class="cap-gal">
-            <figure><img src="p1.jpg" alt="من تتويج اللاعبين بالميداليات" loading="lazy"><figcaption>من تتويج اللاعبين بالميداليات</figcaption></figure>
-            <figure><img src="p2.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
-            <figure><img src="p3.jpg" alt="لحظة إعلان فوز اللاعب" loading="lazy"><figcaption>لحظة إعلان فوز اللاعب</figcaption></figure>
-            <figure><img src="p4.jpg" alt="من أجواء البطولات" loading="lazy"><figcaption>من أجواء البطولات</figcaption></figure>
-            <figure><img src="p5.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
-            <figure><img src="p6.jpg" alt="من أجواء البطولات" loading="lazy"><figcaption>من أجواء البطولات</figcaption></figure>
-            <figure><img src="p7.jpg" alt="مع أحد الأبطال بعد الفوز" loading="lazy"><figcaption>مع أحد الأبطال بعد الفوز</figcaption></figure>
-            <figure><img src="p8.jpg" alt="أبطال الأكاديمية بالميداليات" loading="lazy"><figcaption>أبطال الأكاديمية بالميداليات</figcaption></figure>
-            <figure><img src="p9.jpg" alt="توجيه اللاعب قبل النزال" loading="lazy"><figcaption>توجيه اللاعب قبل النزال</figcaption></figure>
-            <figure><img src="p10.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
-            <figure><img src="p11.jpg" alt="توجيه اللاعبين بين الجولات" loading="lazy"><figcaption>توجيه اللاعبين بين الجولات</figcaption></figure>
-            <figure><img src="p12.jpg" alt="علم أكاديمية صبايا في البطولة" loading="lazy"><figcaption>علم أكاديمية صبايا في البطولة</figcaption></figure>
+            <figure><img src="p1.jpg" alt="من تتويج اللاعبين بالميداليات" width="720" height="960" loading="lazy"><figcaption>من تتويج اللاعبين بالميداليات</figcaption></figure>
+            <figure><img src="p2.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" width="720" height="960" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
+            <figure><img src="p3.jpg" alt="لحظة إعلان فوز اللاعب" width="720" height="960" loading="lazy"><figcaption>لحظة إعلان فوز اللاعب</figcaption></figure>
+            <figure><img src="p4.jpg" alt="من أجواء البطولات" width="720" height="960" loading="lazy"><figcaption>من أجواء البطولات</figcaption></figure>
+            <figure><img src="p5.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" width="720" height="960" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
+            <figure><img src="p6.jpg" alt="من أجواء البطولات" width="720" height="960" loading="lazy"><figcaption>من أجواء البطولات</figcaption></figure>
+            <figure><img src="p7.jpg" alt="مع أحد الأبطال بعد الفوز" width="720" height="960" loading="lazy"><figcaption>مع أحد الأبطال بعد الفوز</figcaption></figure>
+            <figure><img src="p8.jpg" alt="أبطال الأكاديمية بالميداليات" width="720" height="960" loading="lazy"><figcaption>أبطال الأكاديمية بالميداليات</figcaption></figure>
+            <figure><img src="p9.jpg" alt="توجيه اللاعب قبل النزال" width="720" height="960" loading="lazy"><figcaption>توجيه اللاعب قبل النزال</figcaption></figure>
+            <figure><img src="p10.jpg" alt="من بطولة الاتحاد المصري للكيك بوكسينج" width="720" height="960" loading="lazy"><figcaption>من بطولة الاتحاد المصري للكيك بوكسينج</figcaption></figure>
+            <figure><img src="p11.jpg" alt="توجيه اللاعبين بين الجولات" width="720" height="960" loading="lazy"><figcaption>توجيه اللاعبين بين الجولات</figcaption></figure>
+            <figure><img src="p12.jpg" alt="علم أكاديمية صبايا في البطولة" width="720" height="960" loading="lazy"><figcaption>علم أكاديمية صبايا في البطولة</figcaption></figure>
         </div>
+    </section>
+    <section>
+        <h2>من التمرين</h2>
+        <figure class="cap-video">
+            <video src="training.mp4" poster="training-poster.jpg" controls muted playsinline loop preload="none" width="464" height="832" aria-label="فيديو من التمرين جوه أكاديمية صبايا"></video>
+            <figcaption>من التمرين جوه أكاديمية صبايا</figcaption>
+        </figure>
     </section>
     <section>
         <h2>تابعني</h2>
@@ -126,5 +137,10 @@ body{background:#0b0b0b}
     </section>
     <footer>© كابتن شريف تامر</footer>
 </div>
+<script>
+(function(){var v=document.querySelector('.cap-video video');if(!v||!('IntersectionObserver' in window))return;v.muted=true;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{threshold:0.35});
+io.observe(v);})();
+</script>
 </body>
 </html>
