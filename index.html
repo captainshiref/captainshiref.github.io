@@ -11,51 +11,57 @@
 <meta property="og:image" content="captain.jpg">
 <style>
 html, body { margin: 0; min-height: 100%; }
-body{background:#0b0b0b}
-.cap-root{--black:#0b0b0b;--card:#17120e;--orange:#ff5a1f;--gold:#e8b53a;--text:#f4efe8;--mute:#b9aea0}
+body{background:#070604}
+.cap-root{--black:#070604;--card:#160e07;--card2:#1e1309;--orange:#f4791f;--ember:#a42a10;--gold:#dcb377;--gold-hi:#f3d49b;--text:#f8f3ea;--mute:#bcaa92;--line:rgba(220,179,119,.20)}
 .cap-root *{box-sizing:border-box}
 .cap-root{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;background:var(--black);color:var(--text);line-height:1.7}
 .cap-root h1,.cap-root h2,.cap-root p,.cap-root ul{margin:0;padding:0}.cap-root h2{margin-bottom:14px}.cap-hero h1{margin-top:4px}
-.cap-hero{text-align:center;padding:40px 20px 36px;background:radial-gradient(circle at 50% 0,#3a1604 0,var(--black) 70%)}
+.cap-hero{position:relative;text-align:center;padding:40px 20px 36px;background:radial-gradient(62% 44% at 50% 4%,rgba(244,121,31,.36) 0,rgba(164,42,16,.18) 46%,transparent 74%),radial-gradient(46% 34% at 50% 27%,rgba(243,212,155,.15) 0,transparent 70%),linear-gradient(180deg,#170b05 0,#0b0705 60%,var(--black) 100%)}
+.cap-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 32% at 50% 22%,rgba(244,121,31,.24),transparent 72%);animation:capGlow 7s ease-in-out infinite}
+.cap-hero>*{position:relative;z-index:1}
+@keyframes capGlow{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cap-hero:before{animation:none}}
 .cap-logo{width:130px;height:130px;border-radius:50%;object-fit:contain;border:3px solid var(--gold);background:#fff;padding:4px;display:block;margin:0 auto 16px}
 .cap-root h1{font-size:1.9rem;line-height:1.3}
 .cap-root h1 span{color:var(--orange)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){.cap-root h1 span{background:linear-gradient(100deg,var(--gold-hi) 0,var(--orange) 58%,var(--ember) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
 .cap-tag{color:var(--gold);margin-top:6px;font-weight:600}
 .cap-btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:14px;margin:10px auto;max-width:380px;font-size:1.05rem}
-.cap-wa{background:var(--orange);color:#fff}
-.cap-call{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.cap-wa{background:linear-gradient(180deg,#ff8f3f,#ea571b 55%,#c03a10);color:#fff;box-shadow:0 12px 28px rgba(244,121,31,.34),inset 0 0 0 1px rgba(243,212,155,.25)}
+.cap-call{background:linear-gradient(180deg,rgba(220,179,119,.12),rgba(220,179,119,.03));color:var(--gold-hi);border:1px solid rgba(220,179,119,.55)}
 .cap-root section{padding:28px 20px;max-width:760px;margin:0 auto}
 .cap-root h2{font-size:1.4rem;color:var(--gold);margin-bottom:14px;border-right:5px solid var(--orange);padding-right:10px}
-.cap-card{background:var(--card);border:1px solid #2c2219;border-radius:16px;padding:16px;margin-bottom:12px}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){.cap-root h2{background:linear-gradient(90deg,var(--gold-hi),var(--gold) 62%,#c69a58);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}}
+.cap-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(243,212,155,.06),0 8px 20px rgba(0,0,0,.35)}
 .cap-mute{color:var(--mute);font-size:.95rem}
 .cap-soc{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px;margin:0 auto}
-.cap-soc a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid #2c2219;color:var(--text);text-decoration:none;padding:12px 14px;border-radius:14px;font-weight:700;min-height:62px}
-.cap-soc a:hover,.cap-soc a:active{border-color:var(--orange);background:#1f1710}
+.cap-soc a{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#1d1209,#150e08);border:1px solid var(--line);color:var(--text);text-decoration:none;padding:12px 14px;border-radius:14px;font-weight:700;min-height:62px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.cap-soc a:hover,.cap-soc a:active{border-color:var(--orange);background:linear-gradient(180deg,#2b1709,#1c1109);box-shadow:0 10px 24px rgba(244,121,31,.22)}
 .cap-soc svg{width:26px;height:26px;flex:0 0 26px;display:block}
 .cap-soc .tx{display:block;line-height:1.3;min-width:0;text-align:right}
 .cap-soc .tx b{display:block;font-size:1rem;font-weight:800}
 .cap-soc .tx small{display:block;color:var(--mute);font-size:.78rem;font-weight:600}
-.cap-jump{display:block;margin:12px auto 0;color:var(--gold);text-decoration:none;font-weight:700;font-size:.95rem;border:1px dashed rgba(232,181,58,.45);border-radius:999px;padding:8px 16px;max-width:280px}
+.cap-jump{display:block;margin:12px auto 0;color:var(--gold-hi);text-decoration:none;font-weight:700;font-size:.95rem;border:1px solid rgba(220,179,119,.5);background:linear-gradient(180deg,rgba(243,212,155,.10),rgba(244,121,31,.07));border-radius:999px;padding:9px 16px;max-width:280px}
 .cap-root footer{text-align:center;color:var(--mute);padding:26px 20px 40px;font-size:.85rem}
 @media(min-width:700px){.cap-root h1{font-size:2.6rem}.cap-logo{width:170px;height:170px}}
 .cap-photo{object-fit:cover;object-position:center;width:150px;height:150px;border-radius:50%;border:0;margin:0 auto 14px;display:block;background:#1a120c;box-shadow:0 0 0 1px rgba(232,181,58,.45),0 10px 26px rgba(255,90,31,.16)}
-.cap-team{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--orange);border-radius:999px;padding:5px 6px 5px 16px;margin:4px auto 12px}
+.cap-team{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#1f1309,#150e08);border:1px solid rgba(244,121,31,.6);border-radius:999px;padding:5px 6px 5px 16px;margin:4px auto 12px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .cap-team img{width:44px;height:44px;border-radius:50%;object-fit:contain;background:#fff;padding:2px;display:block}
 .cap-team span{font-weight:800;letter-spacing:1.5px;color:var(--gold);font-size:.95rem}
-.cap-quote{border-right:3px solid var(--orange)}
+.cap-quote{border-right:3px solid var(--orange);background:linear-gradient(180deg,rgba(30,19,9,.95),rgba(22,14,7,.95))}
 .cap-quote p{font-size:.98rem}
 .cap-who{margin-top:10px;color:var(--gold);font-weight:700;font-size:.9rem}
 .cap-call2{display:inline-block;margin:2px auto 0;color:var(--gold);text-decoration:none;font-weight:600;font-size:.95rem;border-bottom:1px solid rgba(232,181,58,.35);padding-bottom:2px}
-.cap-video{margin:0 auto;max-width:320px;background:var(--card);border:1px solid #2c2219;border-radius:16px;overflow:hidden}
+.cap-video{margin:0 auto;max-width:320px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .cap-video video{width:100%;height:auto;display:block;background:#000;aspect-ratio:9/16}
 .cap-video figcaption{padding:8px 10px;font-size:.8rem;color:var(--mute);text-align:center}
 .cap-ach{list-style:none}.cap-ach li{padding:6px 0}.cap-ach li:before{content:"◆ ";color:var(--gold);}
 .cap-soc a.cap-wide{grid-column:1 / -1}
 .cap-gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.cap-gal figure{margin:0;background:var(--card);border:1px solid #2c2219;border-radius:14px;overflow:hidden}
+.cap-gal figure{margin:0;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .cap-gal img{width:100%;height:auto;display:block}
 .cap-gal figcaption{padding:8px 10px;font-size:.8rem;color:var(--mute);text-align:center}
-.cap-sport{color:var(--gold);font-size:1.05rem;margin:14px 0 4px;border-bottom:1px solid #3a2a14;padding-bottom:4px}.cap-sport:first-child{margin-top:0}
+.cap-sport{color:var(--gold-hi);font-size:1.05rem;margin:14px 0 4px;border-bottom:1px solid rgba(220,179,119,.20);padding-bottom:4px}.cap-sport:first-child{margin-top:0}
 </style>
 </head>
 <body>
