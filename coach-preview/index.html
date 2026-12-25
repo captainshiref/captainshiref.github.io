@@ -132,7 +132,9 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
 
 /* ---------- branches ---------- */
 .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.branch{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.branch{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);
+  display:flex;flex-direction:column}
+.branch .mini{margin-top:auto}
 .branch h3{margin:0 0 4px;font-size:1rem;font-weight:800}
 .branch .addr{margin:0 0 12px;font-size:.83rem;color:var(--muted);line-height:1.8}
 .price{display:inline-block;margin:0 0 16px;padding:5px 14px;border-radius:999px;
@@ -248,6 +250,9 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   .links{grid-template-columns:1fr 1fr 1fr;gap:14px}
   .gal{columns:3;column-gap:14px}
   .gal figure{margin-bottom:14px}
+  .cgal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;columns:auto}
+  .cgal figure{margin:0}
+  .cgal img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
   .counters b{font-size:2.1rem}
   .counters b.w{font-size:1.3rem;padding-top:.5rem}
   h2{font-size:1.18rem}
