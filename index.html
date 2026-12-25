@@ -136,6 +136,9 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
 .branch{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);
   display:flex;flex-direction:column}
 .branch .mini{margin-top:auto}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+.chips span{padding:5px 11px;border-radius:999px;border:1px solid rgba(255,90,31,.4);
+  background:rgba(255,90,31,.07);color:#ffb894;font-size:.74rem;font-weight:800;line-height:1.5}
 .branch h3{margin:0 0 4px;font-size:1rem;font-weight:800}
 .branch .addr{margin:0 0 12px;font-size:.83rem;color:var(--muted);line-height:1.8}
 .price{display:inline-block;margin:0 0 16px;padding:5px 14px;border-radius:999px;
@@ -174,7 +177,7 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
 .ytcard .ytbody p{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
 .ytcard .mini{grid-column:1/-1;margin-top:4px}
 .cgal{margin-top:14px}
-@media (min-width:760px){#projects .branches{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){#projects .branches{grid-template-columns:repeat(2,1fr)}}
 /* ---------- video ---------- */
 .video{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0f0d0b}
 .video video{display:block;width:100%;height:auto}
@@ -425,6 +428,17 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
     <div class="wrap">
       <h2>مشروعاتي <span>06</span></h2>
       <div class="branches">
+        <article class="branch rv">
+          <h3>مشروعي الشخصي</h3>
+          <p class="groups">بشتغل على نفسي زي أي مشروع تاني: بتعلّم، بتطوّر، براجع أخطائي، ومش بضيّع وقت ولا فرصة.</p>
+          <div class="chips">
+            <span>الانضباط</span>
+            <span>الاستمرارية</span>
+            <span>مراجعة الأخطاء</span>
+            <span>التعلم المستمر</span>
+            <span>عدم تضييع الوقت</span>
+          </div>
+        </article>
         <article class="branch rv">
           <h3>SA Team</h3>
           <p class="addr">الفريق التنافسي اللي إحنا شغالين عليه.</p>
