@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"كابتن شريف تامر","alternateName":["كابتن شريف تامر","مدرب كيك بوكسينغ"],"jobTitle":"مدرب كيك بوكسينج","worksFor":{"@type":"SportsOrganization","name":"أكاديمية صبايا – Team SA"},"address":{"@type":"PostalAddress","addressLocality":"عين شمس","addressRegion":"القاهرة","addressCountry":"EG"},"telephone":"+201118939325","sameAs":["https://www.instagram.com/captain.shiref.tamer/","https://www.tiktok.com/@captain.shiref.tamer","https://www.youtube.com/@captain.shiref.tamer1","https://www.facebook.com/share/1EBhWcLchK/","https://t.me/SA_Elite","https://www.instagram.com/sabaya_academy/"]}
+{"@context":"https://schema.org","@type":"Person","name":"كابتن شريف تامر","alternateName":["كابتن شريف تامر","مدرب كيك بوكسينغ"],"jobTitle":"مدرب كيك بوكسينج","worksFor":{"@type":"SportsOrganization","name":"أكاديمية صبايا – Team SA"},"address":{"@type":"PostalAddress","addressLocality":"عين شمس","addressRegion":"القاهرة","addressCountry":"EG"},"telephone":"+201118939325","makesOffer":{"@type":"Offer","name":"اشتراك شهري — 8 حصص","price":"500","priceCurrency":"EGP","availability":"https://schema.org/InStock"},"sameAs":["https://www.instagram.com/captain.shiref.tamer/","https://www.tiktok.com/@captain.shiref.tamer","https://www.youtube.com/@captain.shiref.tamer1","https://www.facebook.com/share/1EBhWcLchK/","https://t.me/SA_Elite","https://www.instagram.com/sabaya_academy/"]}
 </script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -117,7 +117,11 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
 .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
 .branch{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
 .branch h3{margin:0 0 4px;font-size:1rem;font-weight:800}
-.branch .addr{margin:0 0 16px;font-size:.83rem;color:var(--muted);line-height:1.8}
+.branch .addr{margin:0 0 12px;font-size:.83rem;color:var(--muted);line-height:1.8}
+.price{display:inline-block;margin:0 0 16px;padding:5px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);
+  font-size:.9rem;font-weight:800;color:#fff}
+.price i{font-style:normal;color:#6f665d;margin:0 4px}
 .times{list-style:none;margin:0 0 18px;padding:0}
 .times li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem}
@@ -128,6 +132,8 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
   border-radius:11px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.07);
   color:#ffb894;font-size:.86rem;font-weight:800;transition:background .2s ease,border-color .2s ease}
 .mini:hover{background:rgba(255,90,31,.12);border-color:rgba(255,90,31,.6)}
+.mini.wide{width:100%;gap:9px}
+.mini.wide svg{width:17px;height:17px;flex:0 0 auto}
 .map{display:inline-flex;align-items:center;gap:7px;margin-inline-start:12px;min-height:48px;
   font-size:.82rem;font-weight:700;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.12)}
 .map svg{width:15px;height:15px;opacity:.8}
@@ -323,23 +329,24 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
     </div>
   </section>
 
-  <section id="schedule">
+  <section id="places">
     <div class="wrap">
-      <h2>المواعيد والفرع <span>03</span></h2>
+      <h2>أماكن التدريب <span>03</span></h2>
       <div class="branches">
         <article class="branch rv">
-          <h3>أكاديمية صبايا – عين شمس</h3>
-          <p class="addr">شارع نور الاسلام متفرع من شارع الزهراء، الزهراء، عين شمس الشرقية.</p>
+          <h3>أكاديمية صبايا الرياضية – Team SA</h3>
+          <!-- العنوان: عدّله من السطر اللي تحت -->
+          <p class="addr">شارع نور الإسلام، متفرع من شارع الزهراء، الزهراء، عين شمس الشرقية، القاهرة</p>
+          <p class="price">500 جنيه <i>—</i> 8 حصص</p>
           <ul class="times">
             <li><b>فريق البنات</b><span>الاثنين 4:30 م، الأربع 7:00 م</span></li>
             <li><b>براعم مبتدئين</b><span>الاثنين 6:00–7:30 م، الخميس 7:00–8:00 م</span></li>
             <li><b>براعم متقدمين</b><span>الاثنين 7:30–9:00 م، الخميس 8:00–9:30 م</span></li>
             <li><b>ناشئين</b><span>الاثنين 9:00–10:30 م، الخميس 9:30–11:00 م</span></li>
           </ul>
-          <a class="mini" href="https://wa.me/201118939325?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%B4%D8%B1%D9%8A%D9%81%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D9%84%20%D8%AD%D8%B5%D8%A9" target="_blank" rel="noopener">استفسر عن المواعيد</a>
-          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B5%D8%A8%D8%A7%D9%8A%D8%A7%D8%8C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D9%85%D8%AA%D9%81%D8%B1%D8%B9%20%D9%85%D9%86%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%B9%D9%8A%D9%86%20%D8%B4%D9%85%D8%B3%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">
+          <a class="mini wide" href="https://maps.app.goo.gl/gm8je3cjrjGPJ1XbA?g_st=ac" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>الخريطة</span>
+            <span>افتح الموقع على الخريطة</span>
           </a>
         </article>
       </div>
@@ -379,7 +386,7 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
       <div class="faq rv">
         <details>
           <summary>الاشتراك بكام؟</summary>
-          <p>400 جنيه في الشهر، والشهر 8 حصص.</p>
+          <p>500 جنيه، والشهر 8 حصص، في أكاديمية صبايا – عين شمس.</p>
         </details>
         <details>
           <summary>في حصة تجريبية؟</summary>
