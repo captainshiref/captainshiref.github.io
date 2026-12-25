@@ -75,7 +75,14 @@ a{color:inherit;text-decoration:none}
 .counters div{border-inline-start:1px solid var(--line);padding:2px 4px}
 .counters div:first-child{border:0}
 .counters b{display:block;font-size:1.7rem;font-weight:900;line-height:1.3;letter-spacing:-.5px}
+.counters b.w{font-size:1.05rem;letter-spacing:0;padding-top:.35rem}
 .counters span{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:2px}
+
+/* ---------- why ---------- */
+.why{margin-top:16px;padding:24px 22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.why h3{margin:0 0 10px;font-size:1rem;font-weight:800;line-height:1.5}
+.why p{margin:0;font-size:.88rem;color:var(--body);line-height:1.9}
+.why p+p{margin-top:10px}
 
 /* ---------- sections ---------- */
 section{padding:50px 0 0}
@@ -200,6 +207,7 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   .gal{columns:3;column-gap:14px}
   .gal figure{margin-bottom:14px}
   .counters b{font-size:2.1rem}
+  .counters b.w{font-size:1.3rem;padding-top:.5rem}
   h2{font-size:1.18rem}
 }
 
@@ -261,9 +269,14 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
 
 <div class="wrap">
   <div class="counters">
-    <div><b data-count="24">0</b><span>لاعب دربتهم</span></div>
-    <div><b data-count="30">0</b><span>ميدالية</span></div>
-    <div><b data-count="5">0</b><span>بطولات</span></div>
+    <div><b data-count="100" data-suffix="+">100+</b><span>لاعب دربتهم</span></div>
+    <div><b data-count="24">24</b><span>بطل بميداليات</span></div>
+    <div><b class="w">وصيف العالم</b><span>2025</span></div>
+  </div>
+  <div class="why rv">
+    <h3>مش كل لاعب هدفه بطولة</h3>
+    <p>فيه لاعب بيجي عشان البطولة والميدالية، وفيه لاعب بيجي عشان يبقى أقوى في نفسه ويثق فيها. الاتنين بنشتغل معاهم بنفس الجدية.</p>
+    <p>وفيه حالات خاصة اشتغلنا معاها خطوة بخطوة: سلوك، تركيز، وثقة. بنسيب تفاصيلها لأهل اللاعب، وبنقيس النجاح بإنه يبقى أحسن من نفسه.</p>
   </div>
 </div>
 
@@ -447,18 +460,18 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   }
 
   var nums=document.querySelectorAll('[data-count]');
-  for(var k=0;k<nums.length;k++){ nums[k].textContent=nums[k].getAttribute('data-count'); }
+  for(var k=0;k<nums.length;k++){ nums[k].textContent=nums[k].getAttribute('data-count')+(nums[k].getAttribute('data-suffix')||''); }
   if(nums.length && !reduce && 'IntersectionObserver' in window){
     for(var m=0;m<nums.length;m++){ nums[m].textContent='0'; }
     var co=new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if(!e.isIntersecting) return;
-        var el=e.target, target=parseInt(el.getAttribute('data-count'),10), t0=null;
+        var el=e.target, target=parseInt(el.getAttribute('data-count'),10), sfx=el.getAttribute('data-suffix')||'', t0=null;
         function step(t){
           if(t0===null) t0=t;
           var p=Math.min(1,(t-t0)/900), v=Math.round(target*(1-Math.pow(1-p,3)));
-          el.textContent=v;
-          if(p<1) window.requestAnimationFrame(step); else el.textContent=target;
+          el.textContent=v+sfx;
+          if(p<1) window.requestAnimationFrame(step); else el.textContent=target+sfx;
         }
         window.requestAnimationFrame(step);
         co.unobserve(el);
