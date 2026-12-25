@@ -146,8 +146,15 @@ h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;
 .gal img{width:100%;height:auto}
 
 /* ---------- video ---------- */
-.video{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0f0d0b}
+.video{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0f0d0b}
 .video video{display:block;width:100%;height:auto}
+.vplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  border:0;padding:0;cursor:pointer;color:#fff;font:inherit;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.5),rgba(0,0,0,.22) 55%,rgba(0,0,0,.05))}
+.vplay svg{width:72px;height:72px;padding:18px;fill:#fff;background:var(--accent);border-radius:50%;
+  box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.vplay span{font-size:14px;font-weight:700;letter-spacing:.2px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.video.playing .vplay{display:none}
 
 /* ---------- faq ---------- */
 .faq{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
@@ -371,7 +378,11 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
     <div class="wrap">
       <h2>من التمرين <span>05</span></h2>
       <div class="video rv">
-        <video src="/training.mp4" poster="poster.webp" controls preload="none" playsinline></video>
+        <video id="tr" src="/training.mp4" poster="poster.webp" controls preload="none" playsinline></video>
+        <button class="vplay" id="vplay" type="button" aria-label="شغّل الفيديو">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          <span>شغّل الفيديو</span>
+        </button>
       </div>
     </div>
   </section>
@@ -382,11 +393,11 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
       <div class="faq rv">
         <details>
           <summary>الاشتراك بكام؟</summary>
-          <p>500 جنيه، والشهر 8 حصص، في أكاديمية صبايا – عين شمس.</p>
+          <p>الاشتراك بيختلف حسب المكان شوف الأماكن المتاحة فوق وهتلاقي كل التفاصيل الخاصة بالحصص والأسعار</p>
         </details>
         <details>
           <summary>في حصة تجريبية؟</summary>
-          <p>أيوه، أول حصة مجانية.</p>
+          <p>أيوه أول حصة بتكون تجربة مجانية عشان اللاعب يتعرف على نظام التدريب ويحدد إذا كان مناسب ليه ونتعرف على مستواه واحتياجاته ونقدر نوجهه بالشكل الصحيح.</p>
         </details>
       </div>
     </div>
@@ -481,6 +492,19 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
       });
     },{threshold:0.5});
     for(var n=0;n<nums.length;n++){ co.observe(nums[n]); }
+  }
+
+  var vw=document.querySelector('.video'), vd=document.getElementById('tr'), vb=document.getElementById('vplay');
+  if(vw&&vd&&vb){
+    vb.addEventListener('click',function(){
+      vw.classList.add('playing');
+      var p=vd.play();
+      if(p&&p.catch){p.catch(function(){ vw.classList.remove('playing'); });}
+    });
+    vd.addEventListener('ended',function(){
+      vw.classList.remove('playing');
+      try{ vd.currentTime=0; vd.load(); }catch(e){}
+    });
   }
 
 })();
