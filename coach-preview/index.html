@@ -91,6 +91,15 @@ h2::before{content:"";width:14px;height:2px;border-radius:2px;background:rgba(25
 h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;letter-spacing:1px}
 
 /* ---------- pillars ---------- */
+.axes{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:9px}
+.axes li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#181310,#12100e);font-size:.9rem;font-weight:600;line-height:1.72}
+.axes .aic{flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;
+  background:rgba(255,90,31,.09);border:1px solid rgba(255,90,31,.2);color:var(--accent)}
+.axes .aic svg{width:19px;height:19px}
+@media (min-width:760px){.axes{grid-template-columns:1fr 1fr;gap:11px}.axes li{padding:15px}}
+.axes-goal{margin:18px 0 0;padding:18px 20px;border-radius:16px;font-size:.97rem;font-weight:800;line-height:1.85;
+  color:#fff;background:linear-gradient(135deg,#ff5a1f,#dd3f0b);box-shadow:0 14px 34px rgba(255,90,31,.2)}
 .pillars{display:grid;gap:12px}
 .pillar{display:flex;gap:16px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
 .pillar .num{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:10px;
@@ -305,25 +314,18 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
 <main>
   <section id="pillars">
     <div class="wrap">
-      <h2>محاور التدريب <span>01</span></h2>
-      <div class="pillars">
-        <article class="pillar rv">
-          <div class="num">01</div>
-          <div><h3>الأساسيات</h3><p>الوقفة، حركة القدم، واللكمة المستقيمة. من غير أساس صح، مفيش تقدم.</p></div>
-        </article>
-        <article class="pillar rv">
-          <div class="num">02</div>
-          <div><h3>اللياقة والقوة</h3><p>تمرين بيبني الجسم اللي يستحمل الحلبة: قوة، تحمّل، وسرعة.</p></div>
-        </article>
-        <article class="pillar rv">
-          <div class="num">03</div>
-          <div><h3>التكتيك والحلبة</h3><p>متى تتقدم، ومتى تستنى، وإزاي تقرا الخصم قبل ما يضرب.</p></div>
-        </article>
-        <article class="pillar rv">
-          <div class="num">04</div>
-          <div><h3>الانضباط والثقة</h3><p>أهم حاجة بنطلعها للطفل: انضباط في التمرين، وثقة في نفسه برّه التمرين كمان.</p></div>
-        </article>
-      </div>
+      <h2>محاور التدريب في SA Team 🥊 <span>01</span></h2>
+      <ul class="axes rv">
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8.4v7.2M4 10.2v3.6M17.5 8.4v7.2M20 10.2v3.6M6.5 12h11"/></svg></span><span>بناء اللياقة البدنية والقوة والتحمل.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span><span>تعلم المهارات الأساسية والتكنيك الصحيح.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 2.6 4.8 13.4h5.6l-.9 8 8.4-11h-5.7z"/></svg></span><span>تطوير التركيز وسرعة رد الفعل.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v5.6c0 4.3-3 7.5-7 9.3-4-1.8-7-5-7-9.3V6z"/><path d="M9 12.1l2.1 2.1 4-4.2"/></svg></span><span>بناء الثقة بالنفس والشخصية.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.1 2"/></svg></span><span>الانضباط والالتزام وتحمل المسؤولية.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.6 19c.6-3 2.8-4.6 5.4-4.6s4.8 1.6 5.4 4.6"/><circle cx="17.2" cy="9.8" r="2.4"/><path d="M15.9 14.5c2.2.2 3.9 1.7 4.4 4.5"/></svg></span><span>تطوير السلوك والروح الرياضية.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.6h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.2H5.6A2.4 2.4 0 0 0 8 9.6M16 5.2h2.4A2.4 2.4 0 0 1 16 9.6"/><path d="M12 12.2v3.4M9.4 20h5.2M10.2 15.6h3.6l.5 4.4H9.7z"/></svg></span><span>إعداد اللاعبين للمشاركة في البطولات حسب مستواهم واستعدادهم.</span></li>
+        <li><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.4 19.2V5.4M4.4 19.2h15.2"/><path d="M7.6 15.2l3.4-3.9 2.9 2.4 4.4-5.7"/></svg></span><span>المتابعة والتقييم المستمر لمستوى كل لاعب.</span></li>
+      </ul>
+      <p class="axes-goal">هدفنا مش بس نعلّم اللاعب يلعب رياضة قتالية هدفنا نساعده يبقى أقوى بدنيًا ومهاريًا وشخصيًا.</p>
     </div>
   </section>
 
