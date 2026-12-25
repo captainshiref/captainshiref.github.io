@@ -12,163 +12,192 @@
 <meta property="og:description" content="مدرب كيك بوكسينج وصناعة أبطال | مؤسس أكاديمية صبايا – Team SA">
 <meta property="og:image" content="https://captainshiref.github.io/captain-avatar.jpg">
 <link rel="icon" href="/logo-small.jpg">
+<link rel="preload" as="image" href="hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#0b0a09;
-  --panel:#141110;
-  --line:#241d18;
-  --text:#f2ece3;
-  --body:#bdb0a3;
-  --muted:#94887c;
-  --accent:#ff5a1f;
-  --r:16px;
+  --bg:#0b0a09;--panel:#141110;--line:#241d18;
+  --text:#f2ece3;--body:#bdb0a3;--muted:#94887c;
+  --accent:#ff5a1f;--r:16px;
 }
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
+body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
   font-family:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
-  line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
+  line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%;display:block;border:0}
 a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
 .en{direction:ltr;unicode-bidi:isolate}
 
+/* ---------- announcement ---------- */
+.ann{background:#100d0b;border-bottom:1px solid var(--line);text-align:center;
+  padding:9px 16px;font-size:.76rem;font-weight:700;color:#d9cdbf;letter-spacing:.2px}
+.ann span{color:var(--muted);margin:0 6px}
+
 /* ---------- hero ---------- */
-.hero{position:relative;text-align:center;padding:36px 0 44px;
+.hero{position:relative;text-align:center;padding:34px 0 40px;
   background:
-    radial-gradient(115% 60% at 50% -18%,rgba(200,45,32,.20) 0%,rgba(200,45,32,0) 62%),
-    radial-gradient(85% 50% at 50% -6%,rgba(255,90,31,.13) 0%,rgba(255,90,31,0) 66%),
-    linear-gradient(180deg,#100d0b 0%,var(--bg) 74%);
-}
-.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:0 auto 22px;
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 20px 44px rgba(0,0,0,.62)}
-.hero h1{margin:0;font-size:clamp(2.1rem,8.8vw,3rem);font-weight:900;line-height:1.18;letter-spacing:-.4px}
-.intro{max-width:31ch;margin:16px auto 0;font-size:.93rem;font-weight:600;color:#d3c6b7;line-height:1.95}
-.strip{max-width:33ch;margin:16px auto 0;font-size:.78rem;font-weight:600;color:var(--muted);line-height:1.9}
+    radial-gradient(115% 60% at 50% -18%,rgba(200,45,32,.18) 0%,rgba(200,45,32,0) 62%),
+    radial-gradient(85% 50% at 50% -6%,rgba(255,90,31,.11) 0%,rgba(255,90,31,0) 66%),
+    linear-gradient(180deg,#100d0b 0%,var(--bg) 74%)}
+.avatar{width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 20px;
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 44px rgba(0,0,0,.62)}
+.hero h1{margin:0;font-size:clamp(2.05rem,8.6vw,2.95rem);font-weight:900;line-height:1.18;letter-spacing:-.4px}
+.intro{max-width:31ch;margin:15px auto 0;font-size:.92rem;font-weight:600;color:#d3c6b7;line-height:1.95}
+.strip{max-width:33ch;margin:15px auto 0;font-size:.77rem;font-weight:600;color:var(--muted);line-height:1.9}
 .strip i{font-style:normal;opacity:.5;margin:0 6px}
 .cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;
-  max-width:360px;margin:26px auto 0;padding:0 22px;border-radius:14px;
+  max-width:360px;margin:24px auto 0;padding:0 22px;border-radius:14px;
   background:var(--accent);color:#140a05;font-size:1.02rem;font-weight:900;letter-spacing:.2px;
-  box-shadow:0 14px 32px rgba(255,90,31,.20);transition:transform .16s ease,box-shadow .24s ease}
+  box-shadow:0 14px 32px rgba(255,90,31,.18);transition:transform .16s ease,box-shadow .24s ease}
 .cta svg{width:22px;height:22px;flex:0 0 auto}
 .cta:active{transform:translateY(1px)}
-.ghost{display:inline-flex;align-items:center;gap:6px;margin:20px auto 0;
-  font-size:.84rem;font-weight:700;color:var(--muted);transition:color .2s ease}
+.ghost{display:inline-flex;align-items:center;gap:6px;margin:18px auto 0;
+  font-size:.83rem;font-weight:700;color:var(--muted);transition:color .2s ease}
 .ghost svg{width:15px;height:15px;transition:transform .2s ease}
 
+/* ---------- motto ---------- */
+.motto{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:18px 20px;text-align:center;color:#cfc3b6;
+  font-size:.82rem;font-weight:700;letter-spacing:.35em;word-spacing:.2em}
+.motto i{font-style:normal;color:#5e564e;margin:0 .1em}
+
+/* ---------- counters ---------- */
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:34px 0 0;text-align:center}
+.counters div{border-inline-start:1px solid var(--line);padding:2px 4px}
+.counters div:first-child{border:0}
+.counters b{display:block;font-size:1.7rem;font-weight:900;line-height:1.3;letter-spacing:-.5px}
+.counters span{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-top:2px}
+
 /* ---------- sections ---------- */
-section{padding:46px 0 0}
-h2{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;font-size:1.12rem;font-weight:800;letter-spacing:0}
+section{padding:50px 0 0}
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;font-size:1.1rem;font-weight:800}
 h2::before{content:"";width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);flex:0 0 auto;transform:translateY(-5px)}
-h2 span{margin-inline-start:auto;font-size:.72rem;font-weight:700;color:#6f665d;letter-spacing:1px}
+h2 span{margin-inline-start:auto;font-size:.71rem;font-weight:700;color:#6f665d;letter-spacing:1px}
 
 /* ---------- pillars ---------- */
 .pillars{display:grid;gap:12px}
-.pillar{display:flex;gap:16px;padding:20px;border-radius:var(--r);
+.pillar{display:flex;gap:16px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.pillar .num{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;border-radius:10px;
+  border:1px solid rgba(255,255,255,.10);font-size:.77rem;font-weight:800;color:#cbbfb2;background:rgba(255,255,255,.035)}
+.pillar h3{margin:0 0 5px;font-size:.98rem;font-weight:800;line-height:1.5}
+.pillar p{margin:0;font-size:.88rem;color:var(--body);line-height:1.85}
+
+/* ---------- achievement card ---------- */
+.ach{display:flex;gap:16px;align-items:center;padding:16px;border-radius:var(--r);
   border:1px solid var(--line);background:var(--panel)}
-.pillar .num{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;
-  border-radius:10px;border:1px solid rgba(255,255,255,.10);
-  font-size:.78rem;font-weight:800;color:#cbbfb2;background:rgba(255,255,255,.035)}
-.pillar h3{margin:0 0 5px;font-size:.99rem;font-weight:800;line-height:1.5}
-.pillar p{margin:0;font-size:.89rem;color:var(--body);line-height:1.85}
-
-/* ---------- schedule ---------- */
-.sched{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
-.sched-row{display:block;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-.sched-row:last-child{border-bottom:0}
-.sched-row b{display:block;font-size:.95rem;font-weight:800;color:#fff;margin-bottom:3px}
-.sched-row span{display:block;font-size:.85rem;color:var(--muted)}
-.place{margin-top:12px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
-.place b{display:block;font-size:.76rem;font-weight:800;color:#6f665d;letter-spacing:.6px;margin-bottom:7px}
-.place p{margin:0 0 16px;font-size:.89rem;color:var(--body);line-height:1.85}
-.map{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;
-  border-radius:11px;border:1px solid rgba(255,255,255,.13);color:#d9cec1;
-  font-size:.85rem;font-weight:700;background:rgba(255,255,255,.03);
-  transition:background .2s ease,border-color .2s ease}
-.map svg{width:16px;height:16px;flex:0 0 auto;opacity:.75}
-
-/* ---------- results ---------- */
-.record{display:flex;align-items:center;gap:16px;padding:20px;
+.ach img{width:104px;height:124px;flex:0 0 auto;object-fit:cover;object-position:center 28%;
+  border-radius:10px;background:#0f0d0b}
+.ach .badge{display:inline-block;padding:3px 10px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);font-size:.7rem;font-weight:800;color:#e3d7c9}
+.ach h3{margin:8px 0 0;font-size:.95rem;font-weight:800;line-height:1.6}
+.ach p{margin:4px 0 0;font-size:.81rem;color:var(--muted);line-height:1.7}
+.record{display:flex;align-items:center;gap:14px;margin-top:12px;padding:18px 20px;
   border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
-.medal{width:54px;height:54px;flex:0 0 auto}
-.record h3{margin:0;font-size:.95rem;font-weight:800;line-height:1.6}
-.record p{margin:4px 0 0;font-size:.83rem;color:var(--muted)}
-.tag{display:inline-block;margin-top:9px;font-size:.71rem;font-weight:700;color:#8f8478}
-.record.second{margin-top:12px}
-.record.second .medal{width:40px;height:40px}
+.record svg{width:34px;height:34px;flex:0 0 auto}
+.record h3{margin:0;font-size:.9rem;font-weight:800;line-height:1.6}
+.record p{margin:3px 0 0;font-size:.8rem;color:var(--muted)}
+
+/* ---------- branches ---------- */
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.branch{padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.branch h3{margin:0 0 4px;font-size:1rem;font-weight:800}
+.branch .addr{margin:0 0 16px;font-size:.83rem;color:var(--muted);line-height:1.8}
+.times{list-style:none;margin:0 0 18px;padding:0}
+.times li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.85rem}
+.times li:last-child{border:0}
+.times b{font-weight:800;color:#fff;white-space:nowrap}
+.times span{color:var(--muted);font-size:.79rem;text-align:left}
+.mini{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;
+  border-radius:11px;border:1px solid rgba(255,90,31,.45);background:rgba(255,90,31,.07);
+  color:#ffb894;font-size:.86rem;font-weight:800;transition:background .2s ease,border-color .2s ease}
+.mini:hover{background:rgba(255,90,31,.12);border-color:rgba(255,90,31,.6)}
+.map{display:inline-flex;align-items:center;gap:7px;margin-inline-start:12px;min-height:48px;
+  font-size:.82rem;font-weight:700;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.12)}
+.map svg{width:15px;height:15px;opacity:.8}
 
 /* ---------- gallery ---------- */
 .gal{columns:2;column-gap:12px}
-.gal figure{margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;
-  border:1px solid var(--line);background:#0f0d0b}
+.gal figure{margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f0d0b}
 .gal img{width:100%;height:auto}
 
+/* ---------- video ---------- */
+.video{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#0f0d0b}
+.video video{display:block;width:100%;height:auto}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;gap:12px}
+.quote{margin:0;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.quote p{margin:0;font-size:.89rem;color:#d3c6b7;line-height:1.9}
+.quote footer{margin:12px 0 0;padding:0;font-size:.74rem;font-weight:700;color:#6f665d;text-align:start}
+.note{margin:14px 0 0;font-size:.73rem;color:#6f665d;line-height:1.8}
+
+/* ---------- faq ---------- */
+.faq{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.faq details{border-bottom:1px solid rgba(255,255,255,.05)}
+.faq details:last-child{border:0}
+.faq summary{cursor:pointer;list-style:none;padding:17px 20px;font-size:.9rem;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.1rem;font-weight:400;color:var(--muted);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 20px 18px;font-size:.86rem;color:var(--body);line-height:1.85}
+.ph{color:#8a7f74;border-bottom:1px dashed rgba(255,255,255,.18)}
+
 /* ---------- closing cta ---------- */
-.close-cta{padding:52px 0 0;text-align:center}
+.close-cta{padding:56px 0 0;text-align:center}
 .close-cta h2{justify-content:center}
 .close-cta h2::before{display:none}
-.close-cta p{margin:-6px 0 0;font-size:.92rem;color:var(--body);line-height:1.9}
+.close-cta p{margin:-6px 0 0;font-size:.91rem;color:var(--body);line-height:1.9}
 
 /* ---------- links ---------- */
 .links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .links a{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 14px;
   border-radius:14px;border:1px solid var(--line);background:var(--panel);
   transition:border-color .2s ease,transform .16s ease}
-.links .ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;
-  border-radius:9px;background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.09);color:#cbbfb2;transition:background .2s ease,border-color .2s ease}
+.links .ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:9px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:#cbbfb2;
+  transition:background .2s ease,border-color .2s ease}
 .links .ico svg{width:17px;height:17px}
-.links b{display:block;font-size:.87rem;font-weight:800;line-height:1.45}
-.links small{display:block;font-size:.7rem;font-weight:600;color:var(--muted);
-  direction:ltr;text-align:right;line-height:1.45}
+.links b{display:block;font-size:.86rem;font-weight:800;line-height:1.45}
+.links small{display:block;font-size:.69rem;font-weight:600;color:var(--muted);direction:ltr;text-align:right;line-height:1.45}
 
-footer{padding:34px 20px 40px;text-align:center;color:#6f665d;font-size:.74rem;line-height:1.9}
+footer{padding:34px 20px 40px;text-align:center;color:#6f665d;font-size:.73rem;line-height:1.9}
 footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;background:rgba(255,255,255,.16)}
 
-/* ---------- mobile sticky bar ---------- */
+/* ---------- sticky cta ---------- */
 .mobar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;
   padding:10px 16px calc(10px + env(safe-area-inset-bottom));
   background:linear-gradient(180deg,rgba(11,10,9,0),rgba(11,10,9,.95) 45%)}
 .mobar .cta{margin:0 auto;min-height:56px;font-size:1rem}
 
-/* ---------- preview flag ---------- */
-.flag{position:fixed;top:10px;inset-inline-start:10px;z-index:70;
-  padding:4px 10px;border-radius:999px;font-size:.64rem;font-weight:700;
-  color:#9c9186;background:rgba(255,255,255,.05);
+.flag{position:fixed;top:10px;inset-inline-start:10px;z-index:70;padding:4px 10px;border-radius:999px;
+  font-size:.63rem;font-weight:700;color:#9c9186;background:rgba(255,255,255,.05);
   border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(6px)}
 
-@media (max-width:700px){
-  .mobar{display:block}
-  body{padding-bottom:88px}
-}
+@media (max-width:700px){.mobar{display:block}body{padding-bottom:88px}}
 
-/* ---------- desktop ---------- */
 @media (min-width:820px){
   .wrap{max-width:860px;padding:0 28px}
-  .hero{padding:64px 0 60px}
-  .avatar{width:120px;height:120px;margin-bottom:26px}
-  section{padding:68px 0 0}
-  .close-cta{padding:76px 0 0}
+  .hero{padding:58px 0 54px}
+  .avatar{width:116px;height:116px}
+  section{padding:74px 0 0}
+  .close-cta{padding:84px 0 0}
   .pillars{grid-template-columns:1fr 1fr;gap:14px}
   .links{grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .quotes{grid-template-columns:1fr 1fr 1fr;gap:14px}
   .gal{columns:3;column-gap:14px}
   .gal figure{margin-bottom:14px}
-  .sched-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
-  .sched-row b{margin-bottom:0}
-  .sched-row span{text-align:left}
-  h2{font-size:1.2rem}
+  .counters b{font-size:2.1rem}
+  h2{font-size:1.18rem}
 }
 
-/* ---------- reveal ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .rv{opacity:0;transform:translateY(14px);
-    transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
   .rv.in{opacity:1;transform:none}
   .pillars .rv:nth-child(2){transition-delay:.05s}
   .pillars .rv:nth-child(3){transition-delay:.1s}
@@ -178,10 +207,6 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   .links a.rv:nth-child(4){transition-delay:.12s}
   .links a.rv:nth-child(5){transition-delay:.16s}
   .links a.rv:nth-child(6){transition-delay:.2s}
-}
-
-/* ---------- restrained motion ---------- */
-@media (prefers-reduced-motion:no-preference){
   .avatar{animation:capZoom 24s ease-in-out infinite alternate}
   @keyframes capZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
   .hero .wrap{will-change:transform,opacity}
@@ -193,22 +218,23 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   .rv{opacity:1;transform:none}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,90,31,.28)}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,90,31,.26)}
   .ghost:hover{color:#e6dbcd}
   .ghost:hover svg{transform:translateY(2px)}
   .pillar:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);background-color:#171412}
   .links a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
   .links a:hover .ico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-  .map:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
 }
 </style>
 </head>
 <body>
 <div class="flag">نسخة تجريبية</div>
 
+<div class="ann">أول حصة مجانية <span>·</span> عين شمس، القاهرة</div>
+
 <header class="hero">
   <div class="wrap">
-    <img class="avatar" src="/captain-avatar.jpg" alt="كابتن شريف تامر" width="120" height="120" fetchpriority="high">
+    <img class="avatar" src="hero.webp" alt="كابتن شريف تامر" width="116" height="116" fetchpriority="high">
     <h1>كابتن شريف تامر</h1>
     <p class="intro">كابتن شريف تامر، مدرب كيك بوكسينج، مؤسس <span class="en">SA Team</span> وأكاديمية صبايا، وصانع محتوى بيسعى لبناء أبطال وتحقيق نجاح حقيقي في التدريب والبيزنس.</p>
     <p class="strip">وصيف بطولة العالم للشوت بوكسينج 2025 <i>·</i> المركز الأول — بطولة مصر المفتوحة 2025</p>
@@ -222,6 +248,16 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
   </div>
 </header>
 
+<div class="motto">انضباط <i>·</i> شغف <i>·</i> بطولة</div>
+
+<div class="wrap">
+  <div class="counters">
+    <div><b data-count="24">0</b><span>لاعب دربتهم</span></div>
+    <div><b data-count="30">0</b><span>ميدالية</span></div>
+    <div><b data-count="5">0</b><span>بطولات</span></div>
+  </div>
+</div>
+
 <main>
   <section id="pillars">
     <div class="wrap">
@@ -229,87 +265,61 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
       <div class="pillars">
         <article class="pillar rv">
           <div class="num">01</div>
-          <div>
-            <h3>الأساسيات</h3>
-            <p>الوقفة، حركة القدم، واللكمة المستقيمة. من غير أساس صح، مفيش تقدم.</p>
-          </div>
+          <div><h3>الأساسيات</h3><p>الوقفة، حركة القدم، واللكمة المستقيمة. من غير أساس صح، مفيش تقدم.</p></div>
         </article>
         <article class="pillar rv">
           <div class="num">02</div>
-          <div>
-            <h3>اللياقة والقوة</h3>
-            <p>تمرين بيبني الجسم اللي يستحمل الحلبة: قوة، تحمّل، وسرعة.</p>
-          </div>
+          <div><h3>اللياقة والقوة</h3><p>تمرين بيبني الجسم اللي يستحمل الحلبة: قوة، تحمّل، وسرعة.</p></div>
         </article>
         <article class="pillar rv">
           <div class="num">03</div>
-          <div>
-            <h3>التكتيك والحلبة</h3>
-            <p>متى تتقدم، ومتى تستنى، وإزاي تقرا الخصم قبل ما يضرب.</p>
-          </div>
+          <div><h3>التكتيك والحلبة</h3><p>متى تتقدم، ومتى تستنى، وإزاي تقرا الخصم قبل ما يضرب.</p></div>
         </article>
         <article class="pillar rv">
           <div class="num">04</div>
-          <div>
-            <h3>الانضباط والثقة</h3>
-            <p>أهم حاجة بنطلعها للطفل: انضباط في التمرين، وثقة في نفسه برّه التمرين كمان.</p>
-          </div>
+          <div><h3>الانضباط والثقة</h3><p>أهم حاجة بنطلعها للطفل: انضباط في التمرين، وثقة في نفسه برّه التمرين كمان.</p></div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="schedule">
-    <div class="wrap">
-      <h2>المواعيد <span>02</span></h2>
-      <div class="sched rv">
-        <div class="sched-row"><b>فريق البنات</b><span>الاثنين 4:30 م، الأربع 7:00 م</span></div>
-        <div class="sched-row"><b>براعم مبتدئين</b><span>الاثنين 6:00–7:30 م، الخميس 7:00–8:00 م</span></div>
-        <div class="sched-row"><b>براعم متقدمين</b><span>الاثنين 7:30–9:00 م، الخميس 8:00–9:30 م</span></div>
-        <div class="sched-row"><b>ناشئين</b><span>الاثنين 9:00–10:30 م، الخميس 9:30–11:00 م</span></div>
-      </div>
-      <div class="place rv">
-        <b>المكان</b>
-        <p>أكاديمية صبايا، شارع نور الاسلام متفرع من شارع الزهراء، الزهراء، عين شمس الشرقية.</p>
-        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B5%D8%A8%D8%A7%D9%8A%D8%A7%D8%8C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D9%85%D8%AA%D9%81%D8%B1%D8%B9%20%D9%85%D9%86%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%B9%D9%8A%D9%86%20%D8%B4%D9%85%D8%B3%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>افتح الموقع على خرائط جوجل</span>
-        </a>
       </div>
     </div>
   </section>
 
   <section id="results">
     <div class="wrap">
-      <h2>نتائج بتتكلم <span>03</span></h2>
+      <h2>نتائج بتتكلم <span>02</span></h2>
+      <article class="ach rv">
+        <img src="g1.webp" alt="كابتن شريف في البطولة مع لاعب وبانر Team SA" width="208" height="248" loading="lazy" decoding="async">
+        <div>
+          <span class="badge">وصيف العالم 2025</span>
+          <h3>بطولة العالم للشوت بوكسينج – وزن 68 كجم</h3>
+          <p>موثّق بإفادة الاتحاد المصري للكيك بوكسينج.</p>
+        </div>
+      </article>
       <div class="record rv">
-        <svg class="medal" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e2bb63"/><stop offset="1" stop-color="#a9822f"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 3h10l4 20H16z" fill="#8e2a22"/>
-          <path d="M46 3H36l-4 20h16z" fill="#8e2a22" opacity=".75"/>
-          <circle cx="32" cy="40" r="19" fill="url(#mg)"/>
-          <circle cx="32" cy="40" r="14" fill="none" stroke="#0b0a09" stroke-opacity=".22" stroke-width="1.6"/>
-          <path d="M32 30.4l3 6.1 6.7 1-4.8 4.7 1.1 6.7-6-3.2-6 3.2 1.1-6.7-4.8-4.7 6.7-1z" fill="#fff" opacity=".92"/>
-        </svg>
-        <div>
-          <h3>وصيف بطولة العالم للشوت بوكسينج 2025</h3>
-          <p>وزن 68 كجم</p>
-          <span class="tag">موثّق بإفادة الاتحاد المصري للكيك بوكسينج</span>
-        </div>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#a9822f" stroke-width="2" opacity=".8"/><path d="M32 17l4.3 9.1 9.7 1.3-7.1 6.8 1.8 9.8L32 39.4l-8.7 4.6 1.8-9.8-7.1-6.8 9.7-1.3z" fill="#c69a45"/></svg>
+        <div><h3>المركز الأول، بطولة مصر المفتوحة التاسعة 2025</h3><p>وزن 65 كجم</p></div>
       </div>
-      <div class="record second rv">
-        <svg class="medal" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="25" fill="none" stroke="#a9822f" stroke-width="2" opacity=".8"/>
-          <path d="M32 17l4.3 9.1 9.7 1.3-7.1 6.8 1.8 9.8L32 39.4l-8.7 4.6 1.8-9.8-7.1-6.8 9.7-1.3z" fill="#c69a45"/>
-        </svg>
-        <div>
-          <h3>المركز الأول، بطولة مصر المفتوحة التاسعة 2025</h3>
-          <p>وزن 65 كجم</p>
-        </div>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="wrap">
+      <h2>المواعيد والفرع <span>03</span></h2>
+      <div class="branches">
+        <article class="branch rv">
+          <h3>أكاديمية صبايا – عين شمس</h3>
+          <p class="addr">شارع نور الاسلام متفرع من شارع الزهراء، الزهراء، عين شمس الشرقية.</p>
+          <ul class="times">
+            <li><b>فريق البنات</b><span>الاثنين 4:30 م، الأربع 7:00 م</span></li>
+            <li><b>براعم مبتدئين</b><span>الاثنين 6:00–7:30 م، الخميس 7:00–8:00 م</span></li>
+            <li><b>براعم متقدمين</b><span>الاثنين 7:30–9:00 م، الخميس 8:00–9:30 م</span></li>
+            <li><b>ناشئين</b><span>الاثنين 9:00–10:30 م، الخميس 9:30–11:00 م</span></li>
+          </ul>
+          <a class="mini" href="https://wa.me/201118939325?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%B4%D8%B1%D9%8A%D9%81%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D9%84%20%D8%AD%D8%B5%D8%A9" target="_blank" rel="noopener">استفسر عن المواعيد</a>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%B5%D8%A8%D8%A7%D9%8A%D8%A7%D8%8C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D9%85%D8%AA%D9%81%D8%B1%D8%B9%20%D9%85%D9%86%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1%D8%8C%20%D8%B9%D9%8A%D9%86%20%D8%B4%D9%85%D8%B3%20%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9%D8%8C%20%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>الخريطة</span>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -318,16 +328,61 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
     <div class="wrap">
       <h2>من الملعب <span>04</span></h2>
       <div class="gal">
-        <figure><img src="g1.jpg" alt="كابتن شريف مع لاعب من الفريق وبانر Team SA في البطولة" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g2.jpg" alt="كابتن شريف بميدالية وشهادة مع لاعب في الجيم" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g3.jpg" alt="كابتن شريف مع لاعب في التمرين" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g4.jpg" alt="الفريق كله مع كابتن شريف في الجيم" loading="lazy" decoding="async" width="1000" height="750"></figure>
-        <figure><img src="g5.jpg" alt="الفريق مع بانر Team SA في البطولة" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g6.jpg" alt="كابتن شريف مع لاعبين من الأكاديمية" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g7.jpg" alt="كابتن شريف مع لاعبة من فريق البنات" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g8.jpg" alt="الفريق بعد البطولة" loading="lazy" decoding="async" width="1000" height="750"></figure>
-        <figure><img src="g9.jpg" alt="كابتن شريف مع لاعب أمام بانر الاتحاد المصري للكيك بوكسينج" loading="lazy" decoding="async" width="760" height="1013"></figure>
-        <figure><img src="g10.jpg" alt="كابتن شريف مع لاعبي الفريق بالميداليات" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g1.webp" alt="كابتن شريف مع لاعب من الفريق وبانر Team SA في البطولة" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g2.webp" alt="كابتن شريف بميدالية وشهادة مع لاعب في الجيم" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g3.webp" alt="كابتن شريف مع لاعب في التمرين" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g4.webp" alt="الفريق كله مع كابتن شريف في الجيم" loading="lazy" decoding="async" width="1000" height="750"></figure>
+        <figure><img src="g5.webp" alt="الفريق مع بانر Team SA في البطولة" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g6.webp" alt="كابتن شريف مع لاعبين من الأكاديمية" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g7.webp" alt="كابتن شريف مع لاعبة من فريق البنات" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g8.webp" alt="الفريق بعد البطولة" loading="lazy" decoding="async" width="1000" height="750"></figure>
+        <figure><img src="g9.webp" alt="كابتن شريف مع لاعب أمام بانر الاتحاد المصري للكيك بوكسينج" loading="lazy" decoding="async" width="760" height="1013"></figure>
+        <figure><img src="g10.webp" alt="كابتن شريف مع لاعبي الفريق بالميداليات" loading="lazy" decoding="async" width="760" height="1013"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="wrap">
+      <h2>من التمرين <span>05</span></h2>
+      <div class="video rv">
+        <video src="/training.mp4" poster="g3.webp" controls preload="none" playsinline></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="quotes">
+    <div class="wrap">
+      <h2>كلام الأهل <span>06</span></h2>
+      <div class="quotes">
+        <blockquote class="quote rv"><p class="ph">اكتب هنا رأي ولي أمر — نص مؤقت.</p><footer>ولي أمر — نص مؤقت</footer></blockquote>
+        <blockquote class="quote rv"><p class="ph">اكتب هنا رأي ولي أمر — نص مؤقت.</p><footer>ولي أمر — نص مؤقت</footer></blockquote>
+        <blockquote class="quote rv"><p class="ph">اكتب هنا رأي ولي أمر — نص مؤقت.</p><footer>ولي أمر — نص مؤقت</footer></blockquote>
+      </div>
+      <p class="note">التعليقات دي مؤقتة. الصفحة الحالية بتاعتك كان فيها آراء من بوست فيسبوك، بس مش موجودة في الملفات هنا، فمحتاجين النصوص الحقيقية.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>أسئلة <span>07</span></h2>
+      <div class="faq rv">
+        <details>
+          <summary>من كام سنة؟</summary>
+          <p class="ph">[العمر الأدنى — يتأكد من كابتن شريف]</p>
+        </details>
+        <details>
+          <summary>لازم إيه في أول حصة؟</summary>
+          <p class="ph">[مطلوبات أول حصة — تتأكد من كابتن شريف]</p>
+        </details>
+        <details>
+          <summary>الاشتراك بكام؟</summary>
+          <p>400 جنيه في الشهر، والشهر 8 حصص.</p>
+        </details>
+        <details>
+          <summary>في حصة تجريبية؟</summary>
+          <p>أيوه، أول حصة مجانية.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -345,7 +400,7 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
 
   <section id="links">
     <div class="wrap">
-      <h2>تابعني <span>05</span></h2>
+      <h2>تابعني <span>08</span></h2>
       <div class="links">
         <a class="rv" href="https://www.instagram.com/captain.shiref.tamer/" target="_blank" rel="noopener">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
@@ -390,17 +445,36 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
 
 <script>
 (function(){
-  var els=document.querySelectorAll('.rv');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)||reduce){
     for(var i=0;i<els.length;i++){els[i].classList.add('in');}
   }else{
     var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-      });
+      entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
     },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
     for(var j=0;j<els.length;j++){io.observe(els[j]);}
+  }
+
+  var nums=document.querySelectorAll('[data-count]');
+  for(var k=0;k<nums.length;k++){ nums[k].textContent=nums[k].getAttribute('data-count'); }
+  if(nums.length && !reduce && 'IntersectionObserver' in window){
+    for(var m=0;m<nums.length;m++){ nums[m].textContent='0'; }
+    var co=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        var el=e.target, target=parseInt(el.getAttribute('data-count'),10), t0=null;
+        function step(t){
+          if(t0===null) t0=t;
+          var p=Math.min(1,(t-t0)/900), v=Math.round(target*(1-Math.pow(1-p,3)));
+          el.textContent=v;
+          if(p<1) window.requestAnimationFrame(step); else el.textContent=target;
+        }
+        window.requestAnimationFrame(step);
+        co.unobserve(el);
+      });
+    },{threshold:0.5});
+    for(var n=0;n<nums.length;n++){ co.observe(nums[n]); }
   }
 
   var hero=document.querySelector('.hero .wrap');
@@ -417,9 +491,7 @@ footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;backgrou
     }
     ticking=false;
   }
-  window.addEventListener('scroll',function(){
-    if(!ticking){ticking=true;window.requestAnimationFrame(upd);}
-  },{passive:true});
+  window.addEventListener('scroll',function(){ if(!ticking){ticking=true;window.requestAnimationFrame(upd);} },{passive:true});
 })();
 </script>
 </body>
