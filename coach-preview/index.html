@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>كابتن شريف تامر | مدرب كيك بوكسينج وصناعة أبطال</title>
 <meta name="description" content="كابتن شريف تامر، مدرب كيك بوكسينج ومؤسس أكاديمية صبايا – Team SA في عين شمس. وصيف بطولة العالم للشوت بوكسينج 2025. للحجز على واتساب.">
-<meta name="theme-color" content="#0a0908">
+<meta name="theme-color" content="#0b0a09">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="كابتن شريف تامر | مدرب كيك بوكسينج وصناعة أبطال">
 <meta property="og:description" content="مدرب كيك بوكسينج وصناعة أبطال | مؤسس أكاديمية صبايا – Team SA">
@@ -18,174 +18,188 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#0a0908;--card:#171210;--line:#2b1f18;
-  --orange:#ff5a1f;--red:#e0261f;--cream:#f7f0e6;--mute:#a99a8c;--body:#cdbfb0;
-  --r:18px;
+  --bg:#0b0a09;
+  --panel:#141110;
+  --line:#241d18;
+  --text:#f2ece3;
+  --body:#bdb0a3;
+  --muted:#94887c;
+  --accent:#ff5a1f;
+  --r:16px;
 }
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
-  margin:0;background:var(--bg);color:var(--cream);overflow-x:hidden;
+  margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;
   font-family:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
-  line-height:1.75;-webkit-font-smoothing:antialiased;
+  line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 img{max-width:100%;display:block;border:0}
 a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 18px}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
 .en{direction:ltr;unicode-bidi:isolate}
 
 /* ---------- hero ---------- */
-.hero{position:relative;text-align:center;padding:30px 0 28px;
+.hero{position:relative;text-align:center;padding:36px 0 44px;
   background:
-    radial-gradient(120% 65% at 50% -12%,rgba(224,38,31,.38) 0%,rgba(224,38,31,0) 62%),
-    radial-gradient(90% 55% at 50% 2%,rgba(255,90,31,.26) 0%,rgba(255,90,31,0) 66%),
-    linear-gradient(180deg,#160f0a 0%,#0a0908 72%);
+    radial-gradient(115% 60% at 50% -18%,rgba(200,45,32,.20) 0%,rgba(200,45,32,0) 62%),
+    radial-gradient(85% 50% at 50% -6%,rgba(255,90,31,.13) 0%,rgba(255,90,31,0) 66%),
+    linear-gradient(180deg,#100d0b 0%,var(--bg) 74%);
 }
-.avatar{width:108px;height:108px;border-radius:50%;object-fit:cover;margin:0 auto 13px;
-  border:2px solid rgba(255,90,31,.85);
-  box-shadow:0 0 0 6px rgba(255,90,31,.10),0 18px 40px rgba(0,0,0,.6)}
-.hero h1{margin:0;font-size:clamp(1.95rem,8.4vw,2.7rem);font-weight:900;line-height:1.2;letter-spacing:-.5px}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.intro{max-width:34ch;margin:11px auto 0;font-size:.94rem;font-weight:600;color:#ded1c2;line-height:1.85}
-.strip{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 16px;max-width:430px;margin:13px auto 0}
-.strip span{position:relative;padding-inline-start:12px;font-size:.79rem;font-weight:700;color:#ffcdb4;line-height:1.6}
-.strip span::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--orange)}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;
-  max-width:380px;margin:18px auto 0;padding:0 18px;border-radius:16px;
-  background:linear-gradient(135deg,#ff6a24 0%,#e0261f 100%);color:#fff;
-  font-size:1.06rem;font-weight:800;letter-spacing:.2px;
-  box-shadow:0 12px 28px rgba(224,38,31,.34);transition:transform .15s ease}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;margin:0 auto 22px;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 20px 44px rgba(0,0,0,.62)}
+.hero h1{margin:0;font-size:clamp(2.1rem,8.8vw,3rem);font-weight:900;line-height:1.18;letter-spacing:-.4px}
+.intro{max-width:31ch;margin:16px auto 0;font-size:.93rem;font-weight:600;color:#d3c6b7;line-height:1.95}
+.strip{max-width:33ch;margin:16px auto 0;font-size:.78rem;font-weight:600;color:var(--muted);line-height:1.9}
+.strip i{font-style:normal;opacity:.5;margin:0 6px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;
+  max-width:360px;margin:26px auto 0;padding:0 22px;border-radius:14px;
+  background:var(--accent);color:#140a05;font-size:1.02rem;font-weight:900;letter-spacing:.2px;
+  box-shadow:0 14px 32px rgba(255,90,31,.20);transition:transform .16s ease,box-shadow .24s ease}
+.cta svg{width:22px;height:22px;flex:0 0 auto}
 .cta:active{transform:translateY(1px)}
-.cta svg{width:23px;height:23px;flex:0 0 auto}
-.cta2{display:flex;align-items:center;justify-content:center;min-height:50px;
-  max-width:380px;margin:9px auto 0;border-radius:14px;
-  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);
-  color:#e6d9cb;font-size:.93rem;font-weight:700}
-.cta2:active{transform:translateY(1px)}
+.ghost{display:inline-flex;align-items:center;gap:6px;margin:20px auto 0;
+  font-size:.84rem;font-weight:700;color:var(--muted);transition:color .2s ease}
+.ghost svg{width:15px;height:15px;transition:transform .2s ease}
 
 /* ---------- sections ---------- */
-section{padding:32px 0 4px}
-h2{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:1.18rem;font-weight:800}
-h2::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--orange),var(--red))}
-h2 span{font-size:.76rem;font-weight:700;color:var(--mute);margin-inline-start:auto;letter-spacing:.5px}
+section{padding:46px 0 0}
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 20px;font-size:1.12rem;font-weight:800;letter-spacing:0}
+h2::before{content:"";width:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.22);flex:0 0 auto;transform:translateY(-5px)}
+h2 span{margin-inline-start:auto;font-size:.72rem;font-weight:700;color:#6f665d;letter-spacing:1px}
 
 /* ---------- pillars ---------- */
-.pillars{display:grid;gap:11px}
-.pillar{display:flex;gap:13px;padding:15px 16px;border-radius:var(--r);
-  border:1px solid var(--line);background:var(--card)}
-.pillar .num{display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;
-  border-radius:12px;font-size:.84rem;font-weight:900;color:#fff;
-  background:linear-gradient(140deg,var(--orange),var(--red));
-  box-shadow:0 6px 16px rgba(224,38,31,.28)}
-.pillar h3{margin:0 0 3px;font-size:.98rem;font-weight:800}
-.pillar p{margin:0;font-size:.89rem;color:var(--body);line-height:1.7}
+.pillars{display:grid;gap:12px}
+.pillar{display:flex;gap:16px;padding:20px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--panel)}
+.pillar .num{display:grid;place-items:center;width:34px;height:34px;flex:0 0 auto;
+  border-radius:10px;border:1px solid rgba(255,255,255,.10);
+  font-size:.78rem;font-weight:800;color:#cbbfb2;background:rgba(255,255,255,.035)}
+.pillar h3{margin:0 0 5px;font-size:.99rem;font-weight:800;line-height:1.5}
+.pillar p{margin:0;font-size:.89rem;color:var(--body);line-height:1.85}
 
 /* ---------- schedule ---------- */
-.sched{border-radius:var(--r);border:1px solid var(--line);background:var(--card);overflow:hidden}
-.sched-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-  padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.055);font-size:.89rem}
+.sched{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.sched-row{display:block;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
 .sched-row:last-child{border-bottom:0}
-.sched-row b{font-weight:800;color:#fff;white-space:nowrap}
-.sched-row span{color:var(--mute);font-size:.85rem;text-align:right}
-.place{margin-top:11px;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
-.place b{display:block;font-size:.8rem;font-weight:800;color:var(--orange);margin-bottom:4px}
-.place p{margin:0 0 12px;font-size:.87rem;color:var(--body);line-height:1.75}
-.map{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;
-  border-radius:12px;border:1px solid rgba(255,90,31,.42);color:#ffd0b8;
-  font-size:.86rem;font-weight:700;background:rgba(255,90,31,.07)}
-.map svg{width:17px;height:17px;flex:0 0 auto}
+.sched-row b{display:block;font-size:.95rem;font-weight:800;color:#fff;margin-bottom:3px}
+.sched-row span{display:block;font-size:.85rem;color:var(--muted)}
+.place{margin-top:12px;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.place b{display:block;font-size:.76rem;font-weight:800;color:#6f665d;letter-spacing:.6px;margin-bottom:7px}
+.place p{margin:0 0 16px;font-size:.89rem;color:var(--body);line-height:1.85}
+.map{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;
+  border-radius:11px;border:1px solid rgba(255,255,255,.13);color:#d9cec1;
+  font-size:.85rem;font-weight:700;background:rgba(255,255,255,.03);
+  transition:background .2s ease,border-color .2s ease}
+.map svg{width:16px;height:16px;flex:0 0 auto;opacity:.75}
 
 /* ---------- results ---------- */
-.record{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;
-  padding:16px;border-radius:var(--r);border:1px solid var(--line);
-  background:linear-gradient(155deg,#1e1613 0%,#14100d 100%)}
-.record::after{content:"";position:absolute;inset-inline-start:-50px;top:-60px;width:160px;height:160px;
-  background:radial-gradient(circle,rgba(255,90,31,.20),rgba(255,90,31,0) 70%);pointer-events:none}
-.medal{width:60px;height:60px;flex:0 0 auto}
-.record h3{margin:0;font-size:.98rem;font-weight:800;line-height:1.55}
-.record p{margin:3px 0 0;font-size:.84rem;color:var(--mute)}
-.tag{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;
-  font-size:.7rem;font-weight:700;color:#ffcaa9;
-  background:rgba(255,90,31,.12);border:1px solid rgba(255,90,31,.26)}
-.record.second{margin-top:10px;padding:14px 16px;background:var(--card)}
-.record.second .medal{width:42px;height:42px}
+.record{display:flex;align-items:center;gap:16px;padding:20px;
+  border-radius:var(--r);border:1px solid var(--line);background:var(--panel)}
+.medal{width:54px;height:54px;flex:0 0 auto}
+.record h3{margin:0;font-size:.95rem;font-weight:800;line-height:1.6}
+.record p{margin:4px 0 0;font-size:.83rem;color:var(--muted)}
+.tag{display:inline-block;margin-top:9px;font-size:.71rem;font-weight:700;color:#8f8478}
+.record.second{margin-top:12px}
+.record.second .medal{width:40px;height:40px}
 
 /* ---------- gallery ---------- */
-.gal{columns:2;column-gap:10px}
-.gal figure{margin:0 0 10px;break-inside:avoid;border-radius:14px;overflow:hidden;
-  border:1px solid var(--line);background:#100d0b}
+.gal{columns:2;column-gap:12px}
+.gal figure{margin:0 0 12px;break-inside:avoid;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:#0f0d0b}
 .gal img{width:100%;height:auto}
 
 /* ---------- closing cta ---------- */
-.close-cta{padding:34px 0 6px;text-align:center}
-.close-cta p{margin:0 0 4px;font-size:.95rem;color:var(--body)}
+.close-cta{padding:52px 0 0;text-align:center}
 .close-cta h2{justify-content:center}
 .close-cta h2::before{display:none}
+.close-cta p{margin:-6px 0 0;font-size:.92rem;color:var(--body);line-height:1.9}
 
 /* ---------- links ---------- */
-.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.links a{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 13px;
-  border-radius:14px;border:1px solid var(--line);background:var(--card);
-  transition:border-color .2s ease,transform .15s ease}
-.links a:active{transform:translateY(1px)}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links a{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 14px;
+  border-radius:14px;border:1px solid var(--line);background:var(--panel);
+  transition:border-color .2s ease,transform .16s ease}
 .links .ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;
-  border-radius:10px;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.22);color:#ffb08a}
+  border-radius:9px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);color:#cbbfb2;transition:background .2s ease,border-color .2s ease}
 .links .ico svg{width:17px;height:17px}
-.links b{display:block;font-size:.88rem;font-weight:800;line-height:1.4}
-.links small{display:block;font-size:.7rem;font-weight:600;color:var(--mute);
-  direction:ltr;text-align:right;line-height:1.4}
-footer{padding:26px 18px 34px;text-align:center;color:#8d8177;font-size:.76rem;line-height:1.9}
-footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
-  background:linear-gradient(90deg,var(--orange),var(--red))}
+.links b{display:block;font-size:.87rem;font-weight:800;line-height:1.45}
+.links small{display:block;font-size:.7rem;font-weight:600;color:var(--muted);
+  direction:ltr;text-align:right;line-height:1.45}
+
+footer{padding:34px 20px 40px;text-align:center;color:#6f665d;font-size:.74rem;line-height:1.9}
+footer .rule{width:28px;height:2px;border-radius:2px;margin:0 auto 16px;background:rgba(255,255,255,.16)}
 
 /* ---------- mobile sticky bar ---------- */
 .mobar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;
-  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
-  background:linear-gradient(180deg,rgba(10,9,8,0),rgba(10,9,8,.94) 42%)}
-.mobar .cta{margin:0 auto;min-height:54px;font-size:1rem}
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(11,10,9,0),rgba(11,10,9,.95) 45%)}
+.mobar .cta{margin:0 auto;min-height:56px;font-size:1rem}
 
 /* ---------- preview flag ---------- */
-.flag{position:fixed;top:8px;inset-inline-start:8px;z-index:70;
-  padding:4px 11px;border-radius:999px;font-size:.66rem;font-weight:700;
-  color:#e7dccf;background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.flag{position:fixed;top:10px;inset-inline-start:10px;z-index:70;
+  padding:4px 10px;border-radius:999px;font-size:.64rem;font-weight:700;
+  color:#9c9186;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(6px)}
 
 @media (max-width:700px){
   .mobar{display:block}
-  body{padding-bottom:84px}
-}
-@media (max-width:759px){
-  .sched-row{display:block;padding:13px 16px}
-  .sched-row b{display:block;margin-bottom:2px}
-  .sched-row span{display:block}
+  body{padding-bottom:88px}
 }
 
 /* ---------- desktop ---------- */
-@media (min-width:760px){
-  .wrap{max-width:820px;padding:0 24px}
-  .hero{padding:54px 0 42px}
-  .avatar{width:128px;height:128px}
-  section{padding:44px 0 6px}
-  .sched-row{display:flex;align-items:baseline;justify-content:space-between}
+@media (min-width:820px){
+  .wrap{max-width:860px;padding:0 28px}
+  .hero{padding:64px 0 60px}
+  .avatar{width:120px;height:120px;margin-bottom:26px}
+  section{padding:68px 0 0}
+  .close-cta{padding:76px 0 0}
+  .pillars{grid-template-columns:1fr 1fr;gap:14px}
+  .links{grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .gal{columns:3;column-gap:14px}
+  .gal figure{margin-bottom:14px}
+  .sched-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .sched-row b{margin-bottom:0}
   .sched-row span{text-align:left}
-  .pillars{grid-template-columns:1fr 1fr;gap:12px}
-  .links{grid-template-columns:1fr 1fr 1fr}
-  .gal{columns:3}
-  h2{font-size:1.3rem}
+  h2{font-size:1.2rem}
 }
 
 /* ---------- reveal ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .rv{opacity:0;transform:translateY(16px);
-    transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+  .rv{opacity:0;transform:translateY(14px);
+    transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
   .rv.in{opacity:1;transform:none}
-  .pillars .rv:nth-child(2){transition-delay:.06s}
-  .pillars .rv:nth-child(3){transition-delay:.12s}
-  .pillars .rv:nth-child(4){transition-delay:.18s}
+  .pillars .rv:nth-child(2){transition-delay:.05s}
+  .pillars .rv:nth-child(3){transition-delay:.1s}
+  .pillars .rv:nth-child(4){transition-delay:.15s}
   .links a.rv:nth-child(2){transition-delay:.04s}
   .links a.rv:nth-child(3){transition-delay:.08s}
   .links a.rv:nth-child(4){transition-delay:.12s}
   .links a.rv:nth-child(5){transition-delay:.16s}
   .links a.rv:nth-child(6){transition-delay:.2s}
+}
+
+/* ---------- restrained motion ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .avatar{animation:capZoom 24s ease-in-out infinite alternate}
+  @keyframes capZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+  .hero .wrap{will-change:transform,opacity}
+  .pillar.in{transition:transform .22s ease,border-color .22s ease,background-color .22s ease,opacity .45s ease}
+  .links a.in{transition:transform .16s ease,border-color .18s ease,opacity .45s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .cta:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(255,90,31,.28)}
+  .ghost:hover{color:#e6dbcd}
+  .ghost:hover svg{transform:translateY(2px)}
+  .pillar:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.16);background-color:#171412}
+  .links a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16)}
+  .links a:hover .ico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+  .map:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
 }
 </style>
 </head>
@@ -194,18 +208,17 @@ footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
 
 <header class="hero">
   <div class="wrap">
-    <img class="avatar" src="/captain-avatar.jpg" alt="كابتن شريف تامر" width="128" height="128" fetchpriority="high">
-    <h1>كابتن شريف <em>تامر</em></h1>
+    <img class="avatar" src="/captain-avatar.jpg" alt="كابتن شريف تامر" width="120" height="120" fetchpriority="high">
+    <h1>كابتن شريف تامر</h1>
     <p class="intro">كابتن شريف تامر، مدرب كيك بوكسينج، مؤسس <span class="en">SA Team</span> وأكاديمية صبايا، وصانع محتوى بيسعى لبناء أبطال وتحقيق نجاح حقيقي في التدريب والبيزنس.</p>
-    <div class="strip">
-      <span>وصيف بطولة العالم للشوت بوكسينج 2025</span>
-      <span>المركز الأول — بطولة مصر المفتوحة 2025</span>
-    </div>
+    <p class="strip">وصيف بطولة العالم للشوت بوكسينج 2025 <i>·</i> المركز الأول — بطولة مصر المفتوحة 2025</p>
     <a class="cta" href="https://wa.me/201118939325?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%20%D8%B4%D8%B1%D9%8A%D9%81%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%A3%D9%88%D9%84%20%D8%AD%D8%B5%D8%A9" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
       <span>احجز أول حصة</span>
     </a>
-    <a class="cta2" href="#pillars">شوف التدريب</a>
+    <a class="ghost" href="#pillars">شوف التدريب
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
   </div>
 </header>
 
@@ -273,14 +286,14 @@ footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
         <svg class="medal" viewBox="0 0 64 64" aria-hidden="true">
           <defs>
             <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#d81f1a"/>
+              <stop offset="0" stop-color="#e2bb63"/><stop offset="1" stop-color="#a9822f"/>
             </linearGradient>
           </defs>
-          <path d="M18 3h10l4 20H16z" fill="#e0261f" opacity=".9"/>
-          <path d="M46 3H36l-4 20h16z" fill="#ff5a1f" opacity=".9"/>
-          <circle cx="32" cy="40" r="20" fill="url(#mg)"/>
-          <circle cx="32" cy="40" r="14.5" fill="none" stroke="#0a0908" stroke-opacity=".3" stroke-width="2"/>
-          <path d="M32 30.2l3.1 6.4 7 1-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5.1-4.9 7-1z" fill="#fff" opacity=".95"/>
+          <path d="M18 3h10l4 20H16z" fill="#8e2a22"/>
+          <path d="M46 3H36l-4 20h16z" fill="#8e2a22" opacity=".75"/>
+          <circle cx="32" cy="40" r="19" fill="url(#mg)"/>
+          <circle cx="32" cy="40" r="14" fill="none" stroke="#0b0a09" stroke-opacity=".22" stroke-width="1.6"/>
+          <path d="M32 30.4l3 6.1 6.7 1-4.8 4.7 1.1 6.7-6-3.2-6 3.2 1.1-6.7-4.8-4.7 6.7-1z" fill="#fff" opacity=".92"/>
         </svg>
         <div>
           <h3>وصيف بطولة العالم للشوت بوكسينج 2025</h3>
@@ -290,8 +303,8 @@ footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
       </div>
       <div class="record second rv">
         <svg class="medal" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="26" fill="none" stroke="#ff5a1f" stroke-width="3" opacity=".85"/>
-          <path d="M32 17l4.3 9.1 9.7 1.3-7.1 6.8 1.8 9.8L32 39.4l-8.7 4.6 1.8-9.8-7.1-6.8 9.7-1.3z" fill="#ff5a1f"/>
+          <circle cx="32" cy="32" r="25" fill="none" stroke="#a9822f" stroke-width="2" opacity=".8"/>
+          <path d="M32 17l4.3 9.1 9.7 1.3-7.1 6.8 1.8 9.8L32 39.4l-8.7 4.6 1.8-9.8-7.1-6.8 9.7-1.3z" fill="#c69a45"/>
         </svg>
         <div>
           <h3>المركز الأول، بطولة مصر المفتوحة التاسعة 2025</h3>
@@ -335,27 +348,27 @@ footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
       <h2>تابعني <span>05</span></h2>
       <div class="links">
         <a class="rv" href="https://www.instagram.com/captain.shiref.tamer/" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
           <span><b>إنستجرام</b><small>@captain.shiref.tamer</small></span>
         </a>
         <a class="rv" href="https://www.tiktok.com/@captain.shiref.tamer" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3v10.2a3.6 3.6 0 1 1-3-3.55"/><path d="M14.5 3c.5 2.3 2.1 3.8 4.6 4"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3v10.2a3.6 3.6 0 1 1-3-3.55"/><path d="M14.5 3c.5 2.3 2.1 3.8 4.6 4"/></svg></span>
           <span><b>تيك توك</b><small>@captain.shiref.tamer</small></span>
         </a>
         <a class="rv" href="https://www.youtube.com/@captain.shiref.tamer1" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="2.4" y="5.6" width="19.2" height="12.8" rx="4"/><path d="M10.4 9.4l5 2.6-5 2.6z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.4" y="5.6" width="19.2" height="12.8" rx="4"/><path d="M10.4 9.4l5 2.6-5 2.6z" fill="currentColor" stroke="none"/></svg></span>
           <span><b>يوتيوب</b><small>@captain.shiref.tamer1</small></span>
         </a>
         <a class="rv" href="https://www.facebook.com/share/1EBhWcLchK/" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M16.8 3h-2.4a4.4 4.4 0 0 0-4.4 4.4V11H7.6v3.6H10V21h3.6v-6.4h2.6l.6-3.6h-3.2V7.6c0-.7.4-1.1 1.1-1.1h2.1z"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M16.8 3h-2.4a4.4 4.4 0 0 0-4.4 4.4V11H7.6v3.6H10V21h3.6v-6.4h2.6l.6-3.6h-3.2V7.6c0-.7.4-1.1 1.1-1.1h2.1z"/></svg></span>
           <span><b>فيسبوك</b><small>Shiko Academy</small></span>
         </a>
         <a class="rv" href="https://t.me/SA_Elite" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 4.2 2.8 10.9l5.6 2.3 2 6.2 3.1-4 4.6 3.1z"/><path d="M8.4 13.2 21 4.2l-9 11"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 4.2 2.8 10.9l5.6 2.3 2 6.2 3.1-4 4.6 3.1z"/><path d="M8.4 13.2 21 4.2l-9 11"/></svg></span>
           <span><b>تليجرام</b><small>SA Elite</small></span>
         </a>
         <a class="rv" href="https://www.instagram.com/sabaya_academy/" target="_blank" rel="noopener">
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
           <span><b>إنستجرام الأكاديمية</b><small>@sabaya_academy</small></span>
         </a>
       </div>
@@ -378,16 +391,35 @@ footer .rule{width:44px;height:3px;border-radius:2px;margin:0 auto 14px;
 <script>
 (function(){
   var els=document.querySelectorAll('.rv');
-  if(!('IntersectionObserver' in window)){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){
     for(var i=0;i<els.length;i++){els[i].classList.add('in');}
-    return;
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
+    for(var j=0;j<els.length;j++){io.observe(els[j]);}
   }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-    });
-  },{rootMargin:'0px 0px -6% 0px',threshold:0.06});
-  for(var j=0;j<els.length;j++){io.observe(els[j]);}
+
+  var hero=document.querySelector('.hero .wrap');
+  if(!hero||reduce) return;
+  var ticking=false, limit=520;
+  function upd(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(y<limit){
+      hero.style.transform='translate3d(0,'+(y*0.07).toFixed(2)+'px,0)';
+      hero.style.opacity=Math.max(0.35,1-y/560).toFixed(3);
+    }else{
+      hero.style.transform='translate3d(0,'+(limit*0.07)+'px,0)';
+      hero.style.opacity='0.35';
+    }
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;window.requestAnimationFrame(upd);}
+  },{passive:true});
 })();
 </script>
 </body>
