@@ -215,6 +215,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
   var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
   var subFields=[].slice.call(document.querySelectorAll('[data-sub]'));
   var placeSel=form.querySelector('[name="place"]');
+  if(placeSel && placeSel.options.length===2){ placeSel.selectedIndex=1; } // مكان واحد بس دلوقتي: بيظهر مختار
   var mode='trial';
 
   function setMode(m){
