@@ -38,7 +38,9 @@ main{padding:30px 0 10px}
 .kick{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.4px}
 .art p{margin:0 0 16px;font-size:1rem}
 .sig{margin:30px 0 0;font-weight:900;color:var(--text)}
-.card{display:block;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px;margin:0 0 12px}
+.card{display:flex;gap:14px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px;margin:0 0 12px}
+.card img{width:86px;height:86px;object-fit:cover;border-radius:11px;flex:0 0 86px;border:1px solid var(--line)}
+.card .txt{min-width:0}
 .card b{display:block;color:var(--text);font-size:1.02rem;font-weight:800;line-height:1.6}
 .card small{display:block;margin-top:6px;color:var(--muted);font-size:.76rem}
 .card:hover{border-color:rgba(255,90,31,.45)}
@@ -56,15 +58,25 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     <a href="/bio/">السيرة والإنجازات</a>
     <a href="/articles/" aria-current="page">مقالات</a>
     <a href="/docs/">التوثيق</a>
-    <a class="sp book" href="https://wa.me/201118939325" target="_blank" rel="noopener">احجز</a>
+    <a class="sp book" href="/book/">احجز</a>
   </div>
 </nav>
 <main class="wrap">
   <h2 style="margin:6px 0 16px">مقالات <span>01</span></h2>
-  <p style="margin:0 0 18px;font-size:.95rem">كلامي عن التدريب والعقلية، مكتوب بنفسي.</p>
+  <p style="margin:0 0 18px;font-size:.95rem">مقالات وأفكار عن التدريب والعقلية الرياضية من واقع خبرتي وتجاربي على البساط مكتوبة بنفسي وبشارك فيها رؤيتي لبناء لاعب قوي بدنيًا وذهنيًا.</p>
   <a class="card" href="/articles/mental-before-skill/">
-    <b>البطولات بتبدأ من العقلية قبل المهارة</b>
-    <small>26 ديسمبر 2026</small>
+    <img src="/articles/mental-before-skill/cover.webp" alt="كابتن شريف تامر بيدرب لاعبة على البساط" width="86" height="86" loading="lazy" decoding="async">
+    <span class="txt">
+      <b>البطولات بتبدأ من العقلية قبل المهارة</b>
+      <small>26 ديسمبر 2026</small>
+    </span>
+  </a>
+  <a class="card" href="/articles/player-who-thinks/">
+    <img src="/articles/player-who-thinks/cover.webp" alt="بوستر مقال عن تطوير اللاعب" width="86" height="86" loading="lazy" decoding="async">
+    <span class="txt">
+      <b>مش كل لاعب بيتطور.. حتى لو كان شاطر!</b>
+      <!-- التاريخ: لما كابتن شريف يبعت تاريخ البوست، ضيفه هنا: <small>...</small> -->
+    </span>
   </a>
 </main>
 <footer>© كابتن شريف تامر · جميع الحقوق محفوظة</footer>
