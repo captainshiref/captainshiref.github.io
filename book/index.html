@@ -155,15 +155,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
         <select id="f-place" name="place">
           <option value="">اختار المكان</option>
           <option>أكاديمية صبايا – عين شمس</option>
-          <option>مكان تاني</option>
+          <!-- أماكن تانية: ضيف سطر <option> هنا لكل مكان -->
         </select>
         <span class="err" data-err="place"></span>
-      </div>
-
-      <div class="fld" id="placeOtherWrap" hidden>
-        <label for="f-placeother">اسم المكان <span class="opt">(اكتبه)</span></label>
-        <input id="f-placeother" name="placeother" type="text" placeholder="اسم المكان أو المنطقة">
-        <span class="err" data-err="placeother"></span>
       </div>
 
       <div class="fld" data-sub>
@@ -221,8 +215,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
   var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
   var subFields=[].slice.call(document.querySelectorAll('[data-sub]'));
   var placeSel=form.querySelector('[name="place"]');
-  var placeOtherWrap=document.getElementById('placeOtherWrap');
-  var placeOther=form.querySelector('[name="placeother"]');
   var mode='trial';
 
   function setMode(m){
@@ -234,12 +226,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
   }
   tabs.forEach(function(t){ t.addEventListener('click',function(){ setMode(t.getAttribute('data-mode')); }); });
   setMode('trial');
-
-  placeSel.addEventListener('change',function(){
-    var other = placeSel.value === 'مكان تاني';
-    placeOtherWrap.hidden = !other;
-    if(!other){ placeOther.value=''; clearErr('placeother'); }
-  });
 
   function setErr(name,msg){
     var e=form.querySelector('[data-err="'+name+'"]');
@@ -259,7 +245,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     e.preventDefault();
     var v=function(n){ return (form.querySelector('[name="'+n+'"]').value||'').trim(); };
     var player=v('player'), age=v('age'), parent=v('parent'), phone=digits(v('phone')),
-        level=v('level'), day=v('day'), place=v('place'), placeOther=v('placeother'),
+        level=v('level'), day=v('day'), place=v('place'),
         start=v('start'), notes=v('notes');
     var ok=true;
 
@@ -271,9 +257,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     if(!level){ setErr('level','اختار مستوى اللاعب'); ok=false; } else clearErr('level');
     if(!day){ setErr('day','اختار اليوم المناسب'); ok=false; } else clearErr('day');
     if(!place){ setErr('place','اختار مكان الحجز'); ok=false; } else clearErr('place');
-    if(place==='مكان تاني'){
-      if(placeOther.length<2){ setErr('placeother','اكتب اسم المكان'); ok=false; } else clearErr('placeother');
-    } else clearErr('placeother');
     if(mode==='sub'){
       if(!start){ setErr('start','اختار بداية الاشتراك'); ok=false; } else clearErr('start');
     }
@@ -290,7 +273,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     lines.push('واتساب ولي الأمر: '+phone);
     lines.push('المستوى: '+level);
     lines.push('اليوم المناسب: '+day);
-    lines.push('مكان الحجز: '+place+(place==='مكان تاني' && placeOther ? ' — '+placeOther : ''));
+    lines.push('مكان الحجز: '+place);
     if(mode==='sub'){ lines.push('بداية الاشتراك: '+start); }
     if(notes) lines.push('ملاحظات: '+notes);
 
