@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /board.html
+Disallow: /old-site/
+Disallow: /coach-preview/
+
+Sitemap: https://captainshiref.github.io/sitemap.xml
