@@ -150,14 +150,20 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
         <span class="err" data-err="day"></span>
       </div>
 
-      <div class="fld" data-sub>
-        <label for="f-plan">الاشتراك اللي تفكر فيه</label>
-        <select id="f-plan" name="plan">
-          <option value="">اختار الاشتراك</option>
-          <option>8 حصص في الشهر — 500 جنيه</option>
-          <option>مش متأكد، عايز أعرف الاشتراكات المتاحة</option>
+      <div class="fld">
+        <label for="f-place">مكان الحجز</label>
+        <select id="f-place" name="place">
+          <option value="">اختار المكان</option>
+          <option>أكاديمية صبايا – عين شمس</option>
+          <option>مكان تاني</option>
         </select>
-        <span class="err" data-err="plan"></span>
+        <span class="err" data-err="place"></span>
+      </div>
+
+      <div class="fld" id="placeOtherWrap" hidden>
+        <label for="f-placeother">اسم المكان <span class="opt">(اكتبه)</span></label>
+        <input id="f-placeother" name="placeother" type="text" placeholder="اسم المكان أو المنطقة">
+        <span class="err" data-err="placeother"></span>
       </div>
 
       <div class="fld" data-sub>
@@ -214,6 +220,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
   var btnText=document.getElementById('btnText');
   var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
   var subFields=[].slice.call(document.querySelectorAll('[data-sub]'));
+  var placeSel=form.querySelector('[name="place"]');
+  var placeOtherWrap=document.getElementById('placeOtherWrap');
+  var placeOther=form.querySelector('[name="placeother"]');
   var mode='trial';
 
   function setMode(m){
@@ -221,10 +230,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-mode')===m ? 'true':'false'); });
     subFields.forEach(function(el){ el.style.display = (m==='sub') ? '' : 'none'; });
     btnText.textContent = (m==='sub') ? 'ابعت طلب الاشتراك على واتساب' : 'ابعت طلب الحجز على واتساب';
-    clearErr('plan'); clearErr('start');
+    clearErr('start');
   }
   tabs.forEach(function(t){ t.addEventListener('click',function(){ setMode(t.getAttribute('data-mode')); }); });
   setMode('trial');
+
+  placeSel.addEventListener('change',function(){
+    var other = placeSel.value === 'مكان تاني';
+    placeOtherWrap.hidden = !other;
+    if(!other){ placeOther.value=''; clearErr('placeother'); }
+  });
 
   function setErr(name,msg){
     var e=form.querySelector('[data-err="'+name+'"]');
@@ -244,7 +259,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     e.preventDefault();
     var v=function(n){ return (form.querySelector('[name="'+n+'"]').value||'').trim(); };
     var player=v('player'), age=v('age'), parent=v('parent'), phone=digits(v('phone')),
-        level=v('level'), day=v('day'), plan=v('plan'), start=v('start'), notes=v('notes');
+        level=v('level'), day=v('day'), place=v('place'), placeOther=v('placeother'),
+        start=v('start'), notes=v('notes');
     var ok=true;
 
     if(player.length<2){ setErr('player','اكتب اسم اللاعب'); ok=false; } else clearErr('player');
@@ -254,8 +270,11 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     if(phone.replace(/^\+/,'').length<8 || phone.replace(/^\+/,'').length>15){ setErr('phone','اكتب رقم واتساب صحيح'); ok=false; } else clearErr('phone');
     if(!level){ setErr('level','اختار مستوى اللاعب'); ok=false; } else clearErr('level');
     if(!day){ setErr('day','اختار اليوم المناسب'); ok=false; } else clearErr('day');
+    if(!place){ setErr('place','اختار مكان الحجز'); ok=false; } else clearErr('place');
+    if(place==='مكان تاني'){
+      if(placeOther.length<2){ setErr('placeother','اكتب اسم المكان'); ok=false; } else clearErr('placeother');
+    } else clearErr('placeother');
     if(mode==='sub'){
-      if(!plan){ setErr('plan','اختار الاشتراك'); ok=false; } else clearErr('plan');
       if(!start){ setErr('start','اختار بداية الاشتراك'); ok=false; } else clearErr('start');
     }
 
@@ -271,7 +290,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 34px;text
     lines.push('واتساب ولي الأمر: '+phone);
     lines.push('المستوى: '+level);
     lines.push('اليوم المناسب: '+day);
-    if(mode==='sub'){ lines.push('الاشتراك: '+plan); lines.push('بداية الاشتراك: '+start); }
+    lines.push('مكان الحجز: '+place+(place==='مكان تاني' && placeOther ? ' — '+placeOther : ''));
+    if(mode==='sub'){ lines.push('بداية الاشتراك: '+start); }
     if(notes) lines.push('ملاحظات: '+notes);
 
     var url='https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'));
